@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCL Research</title>
+<meta name="description" content="연구 페이지입니다. 위에는 소개자료 첫 장처럼 책임감 있고 지능적인 생성 AI 원천 기술 아래 네 기둥(신뢰 / 보호, 지능적 생성, 창의적 생성, 생성형 AX)이 놓이고, 기둥마다 그 테마 대표 연구의 표지가 부채꼴로 겹쳐 있습니다. 아래로 테마마다 연구 방향을 설명하는 글이 이어지고, 그 아래 띠에서 대표 연구의 움직이는 표지를 좌우로 넘겨 볼 수 있습니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Montserrat:wght@300;400;500;600;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.tag{margin:18px 0 0;padding-left:14px;border-left:3px solid var(--blue);font:500 17px/1.7 'IBM Plex Sans KR',Montserrat,sans-serif;color:var(--ink)}
+.tag em{font-style:normal;color:var(--blue);font-weight:600}
+.over .banner{margin:0;font:600 24px/1.35 'IBM Plex Sans KR',Montserrat,sans-serif;letter-spacing:-.02em}   /* a plain heading over the four pillars */
+.pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.pill{display:flex;flex-direction:column;padding:0 0 20px;background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:2px;text-decoration:none;color:var(--ink)}
+.fan{position:relative;height:210px;margin:0 0 6px}
+.fan canvas{position:absolute;left:50%;top:24px;width:116px;height:155px;margin-left:-58px;border-radius:10px;box-shadow:0 8px 20px rgba(40,40,90,.18);transform:translateX(var(--x)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pill:hover .fan canvas{transform:translateX(calc(var(--x) * 1.3)) rotate(calc(var(--r) * 1.25)) translateY(-4px)}
+.pill h3{margin:0;padding:0 18px;font:600 19px/1.35 'IBM Plex Sans KR',Montserrat,sans-serif;letter-spacing:-.01em}
+.pill .no{margin-right:6px;color:var(--c)}
+.pill ul{margin:10px 0 0;padding:0 18px 0 34px;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.pill .out{margin:auto 0 0;padding:12px 18px 0;font-size:14.5px;font-weight:600;color:var(--c)}
+.rgrid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 56px;margin-top:30px}
+.rside{position:sticky;top:84px;align-self:start;padding-top:62px}
+.rside ol{list-style:none;margin:0;padding:0}
+.rside a{display:block;padding:9px 0 9px 14px;border-left:2px solid var(--line);text-decoration:none;font:600 15.5px/1.35 'IBM Plex Sans KR',Montserrat,sans-serif;color:var(--muted)}
+.rside a small{display:block;font:500 13px Montserrat,sans-serif;color:var(--sub);margin-top:2px}
+.rside a .no{margin-right:6px}
+.rside a:hover,.rside a.on{color:var(--ink);border-left-color:var(--c)}
+.rside a.on .no{color:var(--c)}
+.theme{padding-top:62px;scroll-margin-top:20px}
+.thead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.thead h2{font:600 26px/1.3 'IBM Plex Sans KR',Montserrat,sans-serif;letter-spacing:-.02em}
+.thead .no{margin-right:8px;color:var(--c)}
+.thead .en{font-size:15px;font-weight:500;color:var(--sub)}
+.thead .out{margin:0;font-size:14.5px;font-weight:600;color:var(--c)}
+.prose{max-width:800px;margin-top:22px}
+.prose p{margin:0 0 16px;font-size:16.5px;line-height:1.9;color:var(--muted)}
+.prose p:first-child{padding-left:14px;border-left:3px solid var(--c);font-weight:500;color:var(--ink)}
+.sub h3{margin:0;font:600 16.5px/1.45 'IBM Plex Sans KR',Montserrat,sans-serif}
+.pts{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.75;color:var(--muted)}
+.ex{margin-top:12px;padding:12px 16px;background:var(--soft);border-radius:2px}
+.ex b{font-size:13.5px;font-weight:600}
+.ex ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.use{margin:12px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.use span{display:inline-block;margin-right:8px;font-weight:600;color:var(--ink)}
+.slider{position:relative;margin-top:28px;padding:14px 18px 4px;background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:2px}
+.slabel{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink)}
+.slabel span{margin-left:8px;font-weight:600;color:var(--sub)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px 8px 18px;margin:-8px -6px 0;scrollbar-width:thin}
+.track button{flex:none;width:150px;padding:0;border:0;background:none;cursor:pointer;scroll-snap-align:start}
+.track .cv{width:150px;height:200px;border-radius:12px;box-shadow:0 8px 20px rgba(40,40,90,.14);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.track .cv canvas{display:block;width:100%;height:100%;border-radius:inherit}
+.track button:hover .cv,.track button:focus-visible .cv{transform:translateY(-5px) scale(1.04);box-shadow:0 20px 36px -12px rgba(40,40,90,.4)}
+.track button:focus-visible{outline:none}.track button:focus-visible .cv{outline:2px solid var(--c);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.track .cv{transition:none}.track button:hover .cv{transform:none}}
+.slider .nav{position:absolute;top:122px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;box-shadow:0 4px 12px rgba(11,18,32,.12)}
+.slider .prev{left:-18px}.slider .next{right:-18px}
+.slider .nav:hover{color:var(--ink)}
+.slider .nav[hidden]{display:none}
+@media(max-width:1000px){.pills{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid{grid-template-columns:1fr}.rside{display:none}.thead{grid-template-columns:1fr}}
+@media(max-width:560px){.pills{grid-template-columns:1fr}.slider .nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+<a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Generative Computing Lab</span></a>
+<nav aria-label="주 메뉴"><a href="index.html">Home</a><a href="people.html">People</a><a class="on" aria-current="page" href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a href="join-us.html">Join Us</a><a class="lang" href="research.en.html" lang="en"><b>KO</b> / EN</a></nav>
+</div></header>
+<main class="wrap">
+<div class="ph"><h1>Research</h1><p class="tag">생성 AI를 <em>안전하게</em>, <em>창의적으로</em>, <em>지능적으로</em> 만드는 원천 기술을 연구합니다.</p><div class="lede"><p>인하대학교 생성컴퓨팅 연구실의 가장 큰 목표는 생성형 AI 기술을 고도화하여 사회와 산업 전반의 생산성을 혁신하고 그 기술적 혜택이 최대한 많은 이들에게 돌아가게 하는 것입니다. 우리는 생성형 AI 기술을 통해 단순히 고품질의 이미지나 텍스트를 생성하는 수준을 넘어, 인간이 AI와 상호작용하는 양상과 실제 업무 및 삶의 맥락을 깊이 있게 이해하고자 합니다.</p>
+<p>본 연구실은 사용자의 의도를 정밀하게 투영하면서도 효율적이고 직관적인 모델을 개발하여, 대규모 기술 혁신을 견인하는 데 집중하고 있습니다. 이를 위해 우리 연구실은 다음의 네 가지 핵심 연구 테마를 중심으로 연구를 지속하고 있습니다.</p></div></div>
+<section class="sec over" aria-labelledby="o-h"><h2 id="o-h" class="banner">책임감 있고 지능적인 생성 AI 원천 기술</h2><div class="pills"><a class="pill" href="#t-resp" style="--c:var(--resp)"><div class="fan" data-axis="resp"></div>
+<h3><span class="no">①</span>신뢰 / 보호</h3><ul><li>데이터·모델 수준의 보호 기술</li><li>생성·배포 전 과정의 신뢰성 검증</li></ul><p class="out">→ 신뢰할 수 있고 책임감 있는 생성 AI</p></a><a class="pill" href="#t-every" style="--c:var(--every)"><div class="fan" data-axis="every"></div>
+<h3><span class="no">②</span>지능적 생성</h3><ul><li>복합 조건을 정밀하게 다루는 제어 생성</li><li>스스로 검증하고 고치는 자율 생성</li></ul><p class="out">→ 전문 활용과 자동화를 잇는 정밀 생성</p></a><a class="pill" href="#t-creative" style="--c:var(--creative)"><div class="fan" data-axis="creative"></div>
+<h3><span class="no">③</span>창의적 생성</h3><ul><li>요소 단위로 다루는 화풍과 개인화</li><li>창작자가 조절하는 인터랙티브 창작</li></ul><p class="out">→ 콘텐츠 · 미디어 제작 워크플로우 혁신</p></a><a class="pill" href="#t-ax" style="--c:var(--ax)"><div class="fan" data-axis="ax"></div>
+<h3><span class="no">④</span>생성형 AX</h3><ul><li>제약 조건을 지키는 도메인 설계 생성</li><li>합성 데이터와 영상 복원 · 시각 자산 생성</li></ul><p class="out">→ 현장 적용을 위한 산업 설계 · 시각 자산 고도화</p></a></div></section>
+<div class="rgrid"><aside class="rside"><nav aria-label="연구 테마"><ol><li><a href="#t-resp" style="--c:var(--resp)"><span class="no">①</span>신뢰 / 보호<small>Trust / Protection</small></a></li><li><a href="#t-every" style="--c:var(--every)"><span class="no">②</span>지능적 생성<small>Intelligent Generation</small></a></li><li><a href="#t-creative" style="--c:var(--creative)"><span class="no">③</span>창의적 생성<small>Creative Generation</small></a></li><li><a href="#t-ax" style="--c:var(--ax)"><span class="no">④</span>생성형 AX<small>Generative AX</small></a></li></ol></nav></aside>
+<div class="rmain"><section class="theme" id="t-resp" style="--c:var(--resp)" aria-labelledby="h-resp">
+<div class="thead"><h2 id="h-resp"><span class="no">①</span>신뢰 / 보호</h2><span class="en" lang="en">Trust / Protection</span><p class="out">→ 신뢰할 수 있고 책임감 있는 생성 AI</p></div>
+<div class="prose"><p>생성형 AI가 창작과 산업 전반으로 확산되면서, 성능만큼이나 안전성과 신뢰를 보장하는 일이 중요해졌습니다. 우리 연구실은 데이터·모델 보호부터 생성과 배포 전 검증에 이르기까지 생성형 AI 전반의 신뢰를 높이는 원천 기술을 연구합니다.</p><p>창작물과 데이터를 무단 학습·모방으로부터 지키는 보호 기술을 폭넓게 다룹니다. 시각적 품질을 해치지 않으면서 대규모 이미지에도 빠르게 적용할 수 있는 실용적 보호 기법을 개발하고, 작품마다 달라지는 보호 효과를 사전에 예측해 필요한 수준으로 맞춤 보호하는 연구를 수행합니다. 개별 이미지 보호에 머물지 않고, 공개 가중치 모델 자체에 보호 기능을 내재화해 제거 시도에도 견디는 모델 수준의 방어 기술까지 연구 범위를 넓히고 있습니다.</p><p>보호 기술과 모델이 실제 환경에서 얼마나 믿을 만한지 검증하는 일도 같은 축에 있습니다. 동일한 학습 설정이라도 실행마다 성능 편차가 발생할 수 있다는 점에 주목해, 단일 체크포인트 점수 대신 학습 전략(레시피) 단위의 재현성과 기준 미달 위험을 검증하는 배포 프로토콜을 연구합니다. 생성 데이터의 출처와 안전성을 확보하는 기술을 함께 다루며, 의료·금융·공공 등 높은 신뢰가 요구되는 분야에서도 생성형 AI를 안심하고 배포할 수 있는 기반을 마련합니다.</p></div>
+<div class="slider" data-axis="resp"><p class="slabel">대표 연구</p><div class="track" tabindex="0" aria-label="신뢰 / 보호 대표 연구"></div><button type="button" class="nav prev" aria-label="이전">‹</button><button type="button" class="nav next" aria-label="다음">›</button></div></section><section class="theme" id="t-every" style="--c:var(--every)" aria-labelledby="h-every">
+<div class="thead"><h2 id="h-every"><span class="no">②</span>지능적 생성</h2><span class="en" lang="en">Intelligent Generation</span><p class="out">→ 전문 활용과 자동화를 잇는 정밀 생성</p></div>
+<div class="prose"><p>생성형 AI의 화질은 크게 높아졌지만, 사용자의 복잡한 의도를 정확히 구현하는 일은 여전히 어렵습니다. 우리 연구실은 모델이 의도를 정밀하게 따르고 결과를 스스로 점검하게 만들어, 전문 사용자의 정교한 작업부터 자동화된 생성 파이프라인까지 폭넓게 활용할 수 있는 기술을 연구합니다.</p><p>텍스트만으로는 전달하기 어려운 의도를 스케치, 배치, 깊이, 색상, 스타일 등 다양한 조건으로 함께 입력해도, 사전학습 모델을 다시 학습하지 않고 하나의 모델에서 충돌 없이 반영하는 정밀 제어 생성을 연구합니다. 전문 사용자가 원하는 구조와 세부 요소를 직관적으로 제어하며 의도한 결과에 빠르게 도달할 수 있도록 돕습니다.</p><p>복잡한 요청을 객체, 관계, 속성, 스타일 등의 세부 단위로 분해하고, 생성된 결과가 각 조건을 만족하는지 모델이 직접 점검한 뒤 틀린 부분만 국소적으로 수정해 다시 결합하는 에이전틱(agentic) 생성도 핵심 연구 주제입니다. 추론 단계에서 여러 후보를 탐색하고 피드백 루프를 거쳐 결과를 다듬기 때문에, 사람이 중간에 반복 개입하지 않아도 요구사항을 충실히 만족하는 신뢰성 있는 자동 생성이 가능합니다.</p></div>
+<div class="slider" data-axis="every"><p class="slabel">대표 연구</p><div class="track" tabindex="0" aria-label="지능적 생성 대표 연구"></div><button type="button" class="nav prev" aria-label="이전">‹</button><button type="button" class="nav next" aria-label="다음">›</button></div></section><section class="theme" id="t-creative" style="--c:var(--creative)" aria-labelledby="h-creative">
+<div class="thead"><h2 id="h-creative"><span class="no">③</span>창의적 생성</h2><span class="en" lang="en">Creative Generation</span><p class="out">→ 콘텐츠 · 미디어 제작 워크플로우 혁신</p></div>
+<div class="prose"><p>우리 연구실은 생성형 AI가 창작자를 대체하는 도구가 아니라, 창작자 곁에서 호흡하는 협업 도구가 되기를 지향합니다. 창작자가 반복 작업에서 벗어나 표현에 몰입하려면, AI의 생성 결과를 이해하고 원하는 지점을 직접 조절할 수 있어야 합니다.</p><p>화풍을 색감, 질감, 구조, 붓질과 패턴의 리듬처럼 창작자가 실제로 다루는 요소로 분해해 연구합니다. 요소를 나누면 말로 설명하기 어려운 화풍을 한 장의 이미지에서 학습할 수 있고, 여러 참조 작품의 요소를 조합해 새로운 스타일을 만들거나 결과를 보며 질감과 색을 따로 조절하는 것도 가능해집니다. 창작자가 과정 안에 머무는(creator-in-the-loop) 인터랙티브 생성이 이 연구의 핵심입니다.</p><p>웹툰처럼 많은 장면을 일관된 품질로 제작해야 하는 실제 콘텐츠·미디어 제작 환경에서는 모델 구조만큼 데이터 중심의 설계가 중요합니다. 다양한 인물의 특성과 화풍을 안정적으로 유지하는 스타일 변환 기술을 통해, 콘텐츠 제작의 생산성과 표현 품질을 함께 끌어올리는 것을 목표로 합니다.</p></div>
+<div class="slider" data-axis="creative"><p class="slabel">대표 연구</p><div class="track" tabindex="0" aria-label="창의적 생성 대표 연구"></div><button type="button" class="nav prev" aria-label="이전">‹</button><button type="button" class="nav next" aria-label="다음">›</button></div></section><section class="theme" id="t-ax" style="--c:var(--ax)" aria-labelledby="h-ax">
+<div class="thead"><h2 id="h-ax"><span class="no">④</span>생성형 AX</h2><span class="en" lang="en">Generative AX</span><p class="out">→ 현장 적용을 위한 산업 설계 · 시각 자산 고도화</p></div>
+<div class="prose"><p>범용 생성형 AI가 빠르게 발전하고 있지만, 엄격한 규격과 정밀도가 요구되거나 학습 데이터가 부족한 산업·응용 현장에서는 그대로 적용하기 어렵습니다. 우리 연구실은 생성형 AI를 실제 도메인의 제약과 요구사항에 맞게 재설계하여, 현장에서 바로 활용할 수 있는 AI 전환(AX) 기술을 연구합니다.</p><p>공간 배치나 구조 설계처럼 수치와 규격이 명확한 도메인에서는 그럴듯한 생성만으로는 실무에 쓰기 어렵습니다. 언어 모델과 수리 최적화·검증 기법을 결합해 도메인의 규칙과 필수 요구사항을 끝까지 보존하는 설계·생성 프레임워크를 개발합니다.</p><p>현장 적용을 뒷받침하는 시각 데이터와 영상 처리 기술도 함께 연구합니다. 데이터 확보가 어려운 환경을 위한 합성 데이터·데이터 증강 기법, 적은 연산으로 고화질 영상을 복원하는 경량 모델, 그리고 텍스트만으로 다중 시점과 초점 정보를 담은 라이트 필드 장면을 생성하는 연구까지, 산업과 응용 분야가 활용할 수 있는 시각 자산의 품질과 효율을 높이는 데 집중합니다.</p></div>
+<div class="slider" data-axis="ax"><p class="slabel">대표 연구</p><div class="track" tabindex="0" aria-label="생성형 AX 대표 연구"></div><button type="button" class="nav prev" aria-label="이전">‹</button><button type="button" class="nav next" aria-label="다음">›</button></div></section></div></div>
+<div class="modal" id="modal" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-t" id="sheet"></div></div>
+</main>
+<footer><div class="wrap"><div><p class="fb"><img src="img/logo.png" alt=""><span>Generative Computing Lab</span></p><p>인하대학교 생성컴퓨팅 연구실 · 인천광역시 미추홀구 인하로 100</p></div><p>Copyright © 2025 - Generative Computing Lab at Inha University</p></div></footer>
+<script>window.LANG = "ko";</script>
+<script src="papers.js"></script>
+<script src="covers.js"></script>
+<script src="research.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative Computing Lab · 인하대학교 생성컴퓨팅 연구실</title>
+<meta name="description" content="인하대학교 생성컴퓨팅 연구실(Generative Computing Lab) 홈페이지입니다. 책임감 있고 지능적인 생성 AI의 원천 기술을 연구합니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: 밝고 차분한 연구실 홈. 그림은 판화 연작처럼, 글은 절제.
+   IDEA: 연구 표지 갤러리 벽. 연구 하나가 표지 한 장이고, 표지마다 자기 방법을 닮은 생성 과정을 되풀이한다.
+   PICTURE: 오른쪽 세 줄 기둥으로 흐르는 표지들.
+   COLOUR and TYPE: 흰 바탕, 남색 글자, 인하 블루는 포인트로만(소개 위 선, 한글 이름, 날짜, 표지 학회명). 제목은 Newsreader, 본문 영문은 Montserrat, 한글은 IBM Plex Sans KR.
+   LAYOUT: 글은 왼쪽 가운데, 표지 벽은 오른쪽 끝까지. 휴대폰에서는 글 아래 두 줄 기둥. */
+:root{color-scheme:light;--bg:#FFFFFF;--ink:#0A1A33;--sub:#8A93A3;--muted:#4A5263;--line:#ECEEF2;--blue:#005BAC;--soft:#F3F6FA}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* Safari on phones would otherwise enlarge some text on its own */
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Montserrat,'IBM Plex Sans KR',sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,20px);width:100%}
+header{position:relative;z-index:4;background:linear-gradient(#fff 72%,rgba(255,255,255,0))}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font:500 19px/1 Newsreader,serif;letter-spacing:-.01em}
+.brand img{height:21px;width:auto}
+.brand img{position:relative;top:1.5px}
+.brand span{position:relative;top:2.75px}   /* logo, name and menu share one optical centre (measured from the rendered ink) */
+nav a{position:relative;top:.75px}
+nav{display:flex;flex-wrap:wrap;gap:2px 24px;font-size:14.5px;line-height:1.4;font-weight:500;color:var(--muted)}
+nav a{text-decoration:none;padding:6px 0}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--blue);font-weight:600}
+nav .lang{color:var(--sub);padding-left:14px;border-left:1px solid var(--line)}
+nav .lang b{color:var(--ink);font-weight:600}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.hero{position:relative;height:150vh}
+.pin{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden}
+#wall{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;cursor:default}
+#wlab{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:hidden}
+.wl{position:absolute;left:0;top:0;transform-origin:0 100%;line-height:1.15}
+.wl b{display:block;font:400 var(--t,15px)/1.15 Newsreader,serif;color:#0A1A33;letter-spacing:-.01em;white-space:nowrap}
+.wl i{display:block;margin-top:.3em;font:500 var(--v,11px)/1.2 Montserrat,sans-serif;font-style:normal;color:rgba(10,26,51,.5);white-space:nowrap}
+/* a card's name and venue, set as page text over the card's lower left (canvas lettering looks thin and uneven at small sizes) */
+.cv{position:relative;display:block;container-type:inline-size}
+.cl{position:absolute;left:7cqw;right:5cqw;bottom:6.6cqw;pointer-events:none;text-align:left;line-height:1.15}
+.cl b{display:block;font:400 max(12.5px,8.6cqw)/1.15 Newsreader,serif;color:#0A1A33;letter-spacing:-.01em;white-space:nowrap;overflow:hidden}
+.cl i{display:block;margin-top:.3em;font:500 max(10px,6cqw)/1.2 Montserrat,sans-serif;font-style:normal;color:rgba(10,26,51,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wall.hand{cursor:pointer}
+.body{position:absolute;left:0;right:0;top:72px;bottom:0;z-index:2;display:flex;pointer-events:none}
+.body>.wrap{display:flex}
+.text{pointer-events:auto;width:min(490px,38%);align-self:center;margin-bottom:8vh}
+h1{margin:0;font:300 clamp(56px,6.4vw,94px)/0.92 Newsreader,serif;font-optical-sizing:auto;font-variation-settings:'opsz' 72;letter-spacing:-.04em}
+h1 span{display:block;margin-top:20px;font-family:'IBM Plex Sans KR',sans-serif;font-weight:600;font-size:clamp(18px,1.65vw,23px);line-height:1.3;letter-spacing:-.02em;color:var(--blue)}
+.intro{margin:26px 0 0;padding-top:20px;border-top:2px solid var(--blue);color:var(--muted);font-size:16px;line-height:1.8}
+.tip{position:absolute;z-index:3;pointer-events:none;font-size:12.5px;font-weight:600;color:var(--ink);background:#fff;padding:5px 10px;border-radius:2px;border-left:3px solid var(--blue);box-shadow:0 4px 14px rgba(11,18,32,.14);white-space:nowrap;opacity:0;transition:opacity .15s}
+.tip span{font-weight:500;color:var(--blue);margin-left:6px}
+
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(11,18,32,.28);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.show{opacity:1;pointer-events:auto}
+.sheet{position:relative;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:30px;width:min(800px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:4px;border-top:4px solid var(--blue);padding:22px;box-shadow:0 30px 80px rgba(11,18,32,.3);transform:translateY(10px);transition:transform .25s}
+.modal.show .sheet{transform:none}
+.sheet canvas{width:100%;aspect-ratio:3/4;border-radius:18px;display:block;box-shadow:0 14px 34px rgba(30,30,50,.2)}
+.media{position:relative;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#eef1f5;box-shadow:0 14px 34px rgba(30,30,50,.18)}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media .b{clip-path:inset(0 0 0 50%)}
+.media .bar{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.media .lab{position:absolute;bottom:10px;font-size:12px;font-weight:600;color:#fff;background:rgba(11,18,32,.55);padding:3px 9px;border-radius:999px;max-width:46%;line-height:1.35}
+.media .la{left:10px}.media .lb{right:10px;text-align:right}
+.media .fr{opacity:0;transition:opacity .8s ease}.media .fr.on{opacity:1}
+.media .pan{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none}
+.mcap{margin:10px 2px 0;font-size:13.5px;line-height:1.5;color:var(--muted);min-height:1.5em}
+.dots{display:flex;gap:6px;margin:8px 2px 0}.dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}.dots button::before{content:'';width:7px;height:7px;border-radius:50%;background:#C9D0DA}.dots button.on::before{background:var(--ink)}
+
+.sheet .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1;color:var(--sub);cursor:pointer}
+.sheet .x:hover{background:var(--soft);color:var(--ink)}
+.sheet .axis{margin:8px 0 0;font-size:13px;font-weight:500;color:var(--sub)}
+.sheet h3{margin:6px 0 0;font:500 28px/1.12 Newsreader,serif;letter-spacing:-.02em;padding-right:40px}
+.sheet .venue{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--blue)}
+.sheet .ttl{margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
+.sheet .line{margin:16px 0 0;font-size:16.5px;line-height:1.7}
+.sheet .go{display:inline-block;margin-top:16px;font-size:15px;font-weight:600;color:var(--blue);text-decoration:none;padding:8px 0}
+.sheet .go:hover{text-decoration:underline;text-underline-offset:3px}
+
+main{position:relative;z-index:7;margin-top:-50vh;background:var(--bg)}
+main::before{content:'';position:absolute;left:0;right:0;top:-120px;height:120px;background:linear-gradient(rgba(255,255,255,0),var(--bg));pointer-events:none}
+section.block{padding:96px 0 24px}
+main section.block:first-child{padding-top:64px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:10px}
+h2{margin:0;font:500 32px/1.1 Newsreader,serif;letter-spacing:-.02em}
+.more{font-size:14.5px;font-weight:500;color:var(--muted);text-decoration:none}
+.more:hover{color:var(--blue)}
+.news ul{list-style:none;margin:14px 0 0;padding:0}
+.news li{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:baseline;gap:2px 24px;padding:9px 0}
+.news time{font-size:14.5px;line-height:1.65;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.news p{margin:0;font-size:14.5px;line-height:1.65}
+.news a{text-decoration:underline;text-decoration-color:#C9D0DA;text-underline-offset:3px}
+.news a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+.join{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 32px;margin:56px 0 0;color:var(--ink);text-decoration:none}
+.jt b{display:block;font:500 30px/1.15 Newsreader,serif;letter-spacing:-.015em}
+.jt>span{display:block;margin-top:6px;font-size:15.5px;line-height:1.6;color:var(--muted)}
+.jg{flex:none;text-decoration:underline;text-decoration-color:#C9D0DA;text-underline-offset:3px}   /* same look as the news' View all */
+.join:hover .jg{color:var(--blue);text-decoration-color:var(--blue)}
+.areas li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px 40px;padding:24px 0;border-top:1px solid var(--line)}
+.areas b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.areas small{display:block;font-size:14px;color:var(--sub);margin-top:2px}
+.areas p{margin:0;color:var(--muted)}
+footer{position:relative;z-index:7;background:#fff;margin-top:120px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;padding-top:32px;padding-bottom:44px;font-size:14px;color:var(--sub);position:relative}
+footer .wrap::before{content:'';position:absolute;top:0;left:max(4vw,20px);right:max(4vw,20px);height:1px;background:var(--line)}
+footer .fb{display:flex;align-items:center;gap:9px;font:500 17px/1 Newsreader,serif;color:var(--ink);margin-bottom:12px}
+footer .fb img{height:22px;width:auto}
+footer .fb span{position:relative;top:1px}
+footer p{margin:0}
+
+@media(max-width:820px){
+ .hero{height:auto}
+ .pin{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}
+ .body{position:static;order:1;display:block}
+ .text{width:auto;margin:0}
+ #wall{position:relative;order:2;height:min(130vw,640px);margin-top:20px}
+ .sheet{grid-template-columns:1fr;gap:16px;padding:18px}
+ .sheet .cv:has(canvas){max-width:240px}
+ .media{max-width:100%}
+ main{margin-top:0}
+ main::before{display:none}
+ .news li,.areas li{grid-template-columns:1fr}
+ .hd{padding-top:10px;padding-bottom:4px}
+ header{background:#fff}
+ nav{flex-wrap:nowrap;gap:0 18px;width:100%;overflow-x:auto;scrollbar-width:none;font-size:13.5px}
+ nav::-webkit-scrollbar{display:none}
+ nav a{flex:none}
+ .text{margin-top:28px}
+}
+@media (prefers-reduced-motion: reduce){.hero{height:auto}.pin{position:relative}main{margin-top:0}}
+</style>
+</head>
+<body>
+<div class="hero" id="hero">
+<div class="pin" id="pin">
+<canvas id="wall" role="img" aria-label="연구마다 한 장씩 그린 표지들이 세 줄 기둥으로 흐르는 벽. 표지를 누르면 연구 설명이 열립니다."></canvas>
+<div id="wlab" aria-hidden="true"></div>
+<header><div class="wrap hd">
+<a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Generative Computing Lab</span></a>
+<nav aria-label="주 메뉴"><a class="on" href="index.html" aria-current="page">Home</a><a href="people.html">People</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a href="join-us.html">Join Us</a><a class="lang" href="index.en.html" lang="en"><b>KO</b> / EN</a></nav>
+</div></header>
+<div class="body"><div class="wrap"><div class="text" id="text">
+<h1>Generative<br>Computing<br>Lab<span>인하대학교 생성컴퓨팅 연구실</span></h1>
+<p class="intro">인하대학교 생성컴퓨팅 연구실은 일반 사용자부터 분야별 전문가에 이르기까지, 누구나 생성형 AI의 혜택을 누릴 수 있도록 접근성과 사회적 효용을 극대화한 인간 중심의 기술을 연구합니다. 나아가 생성형 AI의 책임감 있는 발전을 위해 데이터 보안과 윤리적 가치를 보장하는 신뢰 시스템 구축에 주력하고 있습니다.</p>
+</div></div></div>
+<div class="tip" id="tip"></div>
+</div>
+</div>
+<div class="modal" id="modal" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-t" id="sheet"></div></div>
+
+<main><div class="wrap">
+<section class="block news" aria-labelledby="news-h"><div class="head"><h2 id="news-h">GCL News</h2><a class="more" href="news.html">View all →</a></div><ul id="news"></ul></section>
+<a class="join" href="join-us.html"><span class="jt"><b>Join us</b><span>석·박사과정 대학원생과, 대학원 진학을 희망하는 학부연구생을 모집합니다.</span></span><span class="more jg">How to apply →</span></a>
+</div></main>
+<footer><div class="wrap"><div><p class="fb"><img src="img/logo.png" alt=""><span>Generative Computing Lab</span></p><p>인하대학교 생성컴퓨팅 연구실 · 인천광역시 미추홀구 인하로 100</p></div><p>Copyright © 2025 - Generative Computing Lab at Inha University</p></div></footer>
+
+<script src="papers.js"></script>
+<script src="covers.js"></script>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NEWS = [
+  ['May 2026','A paper ','Compositional Image Synthesis with Inference-Time Scaling','https://arxiv.org/abs/2510.24133',' has been accepted to ICASSP 2026.'],
+  ['Mar 2026','A paper ','T2LF: LLM-Guided Multimodal Diffusion for Text-to-Light Field Synthesis','https://openaccess.thecvf.com/content/WACV2026/html/Yoon_T2LF_LLM-Guided_Multimodal_Diffusion_for_Text-to-Light_Field_Synthesis_WACV_2026_paper.html',' has been selected as a Best Paper Award Finalist at WACV 2026 (13/832 ≈ 1.6%).'],
+  ['Feb 2026','Professor Ahn has been invited to give a talk titled "Securing Visual Copyright: Recent Advances in Image Protection Against Diffusion Models" at ','IPIU 2026','http://www.ipiu.or.kr','.'],
+  ['Oct 2025','Professor Ahn has been invited to give a tutorial titled "Responsible Generative AI: From Provenance to Protection" at ','ICCE-Asia 2025','https://icce-asia2025.org/2025/','.'],
+  ['Aug 2025','A paper ','DiffBlender: Composable and Versatile Multimodal Text-to-Image Diffusion Models','https://arxiv.org/abs/2305.15194',' has been accepted to Expert Systems with Applications (ESWA).']
+];
+const AREAS = [
+  ['모두를 위한 생성형 AI','Gen AI for Everyone','사용자의 기술적 숙련도에 상관없이 누구나 생성형 AI를 쉽고 유용하게 활용할 수 있도록 기술적 토대를 다집니다.'],
+  ['생성형 AI를 통한 산업 혁신','AX by Gen AI','최첨단 생성형 AI 기술을 다양한 산업 및 사회적 영역에 접목하여 실질적인 AI 전환(AX)을 가속화합니다.'],
+  ['창의적인 AI','Creative AI','우리는 예술과 미디어 분야의 전문 워크플로우에 생성형 AI를 통합하여 창작 프로세스의 근본적인 혁신을 이끕니다.'],
+  ['책임감 있는 AI','Responsible AI','생성형 AI가 일상화됨에 따라 발생할 수 있는 잠재적인 사회적 부작용을 최소화하기 위해 노력합니다.']
+];
+document.getElementById('news').innerHTML = NEWS.map(([d,pre,lt,href,post]) => `<li><time>${esc(d)}</time><p>${esc(pre)}<a href="${esc(href)}">${esc(lt)}</a>${esc(post)}</p></li>`).join('');
+void AREAS.map(([ko,en,tx]) => `<li><div><b>${esc(ko)}</b><small>${esc(en)}</small></div><p>${esc(tx)}</p></li>`).join('');
+
+const EN = document.documentElement.lang === 'en', AX = EN ? window.AXES_EN : window.AXES;
+const R = window.PAPERS;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+// one offscreen canvas per research; each repeats its own process (form, hold, recede) on its own clock
+const LIVE = new Set(['t2lf', 'cutblur', 'cartoon', 'impasto', 'tmm', 'stylecomposer', 'diffblender', 'beyond', 'patina']);   // WarehouseGPT and Decor rest still   // covers that keep moving after they are formed
+const OFF = R.map((r, i) => ({ r, cv: document.createElement('canvas'), w: 0, h: 0, phase: Math.random() * COVERS.cycle(r.id) }));   // every cover runs on its own clock and its own length
+const keyOf = (o, now) => { if (reduce) return 1; const [p, f] = COVERS.state(o.r.id, now + o.phase); return p + f; };
+function renderCover(o, w, h, now) {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  if (o.w !== w || o.h !== h) { o.w = w; o.h = h; o.cv.width = Math.round(w * d); o.cv.height = Math.round(h * d); }
+  const c = o.cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  COVERS.scale(300 / w); COVERS.render(c, w, h, o.r.id, now + o.phase, now / 1000, reduce);
+}
+
+// the wall
+const wall = document.getElementById('wall'), ctx = wall.getContext('2d'), hero = document.getElementById('hero'), pin = document.getElementById('pin'), textEl = document.getElementById('text'), tip = document.getElementById('tip');
+let W = 0, H = 0, HB = 0, dpr = 1, REG = null, COLS = [], narrow = false, hover = null, slow = 1, lastT = 0;
+const POS = [0, 0, 0];   // how far each column has flowed, accumulated frame by frame so slowing down never jumps
+// neighbouring covers differ in hue: lavender, teal, dusk, copper, sunset, slate, rose, graphite, sand
+const SEQ = R.map((_, i) => i); for (let i = SEQ.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [SEQ[i], SEQ[j]] = [SEQ[j], SEQ[i]]; }   // a new order on every visit
+function measure() {
+  dpr = Math.min(devicePixelRatio || 1, 2); W = wall.clientWidth; H = wall.clientHeight; wall.width = Math.round(W * dpr); wall.height = Math.round(H * dpr);
+  narrow = innerWidth <= 820; HB = narrow ? 0 : document.querySelector('header').offsetHeight;
+  const pr = wall.getBoundingClientRect(), tr = textEl.getBoundingClientRect(), pad = Math.max(innerWidth * .04, 20), bw = document.querySelector('.body .wrap'), br = bw.getBoundingClientRect(), right = br.right - parseFloat(getComputedStyle(bw).paddingRight) - pr.left;
+  // the wall stays inside the same centred column as the header and the news, so wide screens get margins on both sides instead of bigger covers
+  REG = narrow ? { x: pad, w: W - 2 * pad, n: 2 } : { x: tr.right - pr.left + 56, w: right - (tr.right - pr.left + 56), n: 3 };
+  if (!narrow && (REG.w - 28) / 3 < 150) REG.n = 2;   // on a narrow window, two wider columns rather than three cramped ones
+  // cards stay a modest size on wide screens; the wall keeps to the right of its column
+  const g = 14, cw0 = (REG.w - g * (REG.n - 1)) / REG.n, cw = narrow ? cw0 : Math.min(cw0, 176), ch = cw * 4 / 3, x0 = REG.x + REG.w - (cw * REG.n + g * (REG.n - 1));
+  wlab.style.left = wall.offsetLeft + 'px'; wlab.style.top = wall.offsetTop + 'px'; wlab.style.width = W + 'px'; wlab.style.height = H + 'px'; wlab.style.setProperty('--t', Math.max(10.5, cw * .086).toFixed(1) + 'px'); wlab.style.setProperty('--v', Math.max(8.5, cw * .06).toFixed(1) + 'px'); for (const k in NMC) delete NMC[k];
+  COLS = Array.from({ length: REG.n }, (_, k) => ({ x: x0 + k * (cw + g), w: cw, h: ch, g, v: [16, -12, 20][k] * (narrow ? .7 : 1), order: SEQ.filter((_, i) => i % REG.n === k), off: Math.random() * ch }));   // each column flows through its own share, so no paper shows twice at once
+}
+new ResizeObserver(measure).observe(wall);
+function slots(now) {
+  const out = [];
+  for (const [k, col] of COLS.entries()) { const step = col.h + col.g, len = step * col.order.length, y0 = ((col.off + POS[k]) % len + len) % len;
+    for (let k = -1; k * step - y0 < H + step; k++) { const idx = ((k % col.order.length) + col.order.length) % col.order.length, y = k * step - y0 + (narrow ? 0 : 40);
+      if (y + col.h < 0 || y > H) continue; out.push({ x: col.x, y, w: col.w, h: col.h, i: col.order[idx] }); } }
+  return out;
+}
+let lastSlots = [], lastCover = 0, ptr = null;
+// the names ride over the wall as page text, one element per visible card
+const wlab = document.getElementById('wlab'), LB = [], NMC = {}, mctx = document.createElement('canvas').getContext('2d');
+function nameFit(r, t, cw) { const k = r.id; if (NMC[k]) return NMC[k]; const v = parseFloat(wlab.style.getPropertyValue('--v')) || 11, lim = cw * .86; mctx.font = `400 ${t}px Newsreader, serif`; let n = r.name; if (r.tight && mctx.measureText(n).width > lim) n = r.tight; const wd = mctx.measureText(n).width;
+  mctx.font = `500 ${v}px Montserrat, sans-serif`; const vw = mctx.measureText(r.short).width; return (NMC[k] = [n, wd > lim ? t * lim / wd : t, vw > lim ? v * lim / vw : v]); }
+function placeLabels(sl) { const t = parseFloat(wlab.style.getPropertyValue('--t')) || 15; let k = 0;
+  for (const q of sl) { if (!q.box) continue; const [x, y, w, h, sc] = q.box, r = R[q.i], X = x + w * .07, Y = y + h - w * .066; let el = LB[k++];
+    if (!el) { el = document.createElement('div'); el.className = 'wl'; el.innerHTML = '<b></b><i></i>'; wlab.appendChild(el); LB.push(el); }
+    if (el.dataset.i !== String(q.i) || el.dataset.w !== String(q.w)) { const [n, fs, vs] = nameFit(r, t, q.w); el.dataset.i = q.i; el.dataset.w = q.w; el.firstChild.textContent = n; el.firstChild.style.fontSize = fs < t ? fs.toFixed(1) + 'px' : ''; el.lastChild.textContent = r.short; el.lastChild.style.fontSize = vs.toFixed(1) + 'px'; }
+    const top = Y - t * 2.7, a = Math.min(narrow ? 1 : cl((top - HB) / 46), cl((H - Y) / 70)); el.style.opacity = a.toFixed(3); el.style.transform = `translate(${X.toFixed(2)}px, ${Y.toFixed(2)}px) translateY(-100%) scale(${sc.toFixed(4)})`; el.style.zIndex = sc > 1.001 ? 2 : 1; el.style.display = ''; }
+  for (; k < LB.length; k++) LB[k].style.display = 'none'; }
+wall.addEventListener('pointermove', e => { const r = wall.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+wall.addEventListener('pointerleave', () => { ptr = null; });
+wall.addEventListener('click', e => { const r = wall.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; const s = lastSlots.find(s => x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h); if (s) openSheet(R[s.i]); });
+const scrollP = () => { const r = hero.getBoundingClientRect(), span = hero.offsetHeight - innerHeight; return span > 0 ? cl(-r.top / span) : 0; };
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!W || hero.getBoundingClientRect().bottom < 0) return;
+  const s = narrow ? 0 : scrollP(); wall.style.opacity = 1 - cl((s - .2) / .45);
+  const dt = lastT ? Math.min(.05, (now - lastT) / 1000) : 0; lastT = now;
+  if (!reduce) COLS.forEach((col, k) => { POS[k] += col.v * slow * dt; });
+  const sl = slots(now); lastSlots = sl;
+  hover = ptr ? sl.find(q => ptr.x >= q.x && ptr.x <= q.x + q.w && ptr.y >= q.y && ptr.y <= q.y + q.h) || null : null;
+  slow += ((hover ? 0 : 1) - slow) * Math.min(1, dt * 5); wall.classList.toggle('hand', !!hover);
+  // redraw only covers that are on screen, about 20 times a second, and skip still ones
+  if (now - lastCover > 50) { lastCover = now; const cw = COLS[0] ? COLS[0].w : 200, ch = cw * 4 / 3, vis = new Set(sl.map(q => q.i));
+    OFF.forEach((o, i) => { if (!vis.has(i)) return; const p = keyOf(o, now), moving = LIVE.has(o.r.id);
+      if (o.w !== cw || moving || Math.abs(p - (o.lastP ?? -1)) > .003) { renderCover(o, cw, ch, now); o.lastP = p; } }); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.imageSmoothingQuality = 'high';
+  // a card at rest is drawn on whole device pixels at its own size, so the moving wall never resamples it (resampling blurs lettering)
+  const pin = (q, o, L, sc) => { if (L < .002) return [Math.round(q.x * dpr) / dpr, Math.round(q.y * dpr) / dpr, o.cv.width / dpr, o.cv.height / dpr]; const w = q.w * sc, h = q.h * sc; return [q.x - (w - q.w) / 2, q.y - (h - q.h) / 2 - L * 5, w, h]; };
+  for (const q of sl) { const o = OFF[q.i], want = hover && hover.i === q.i ? 1 : 0; o.lift = (o.lift || 0) + (want - (o.lift || 0)) * Math.min(1, dt * 10); const L = reduce ? want : o.lift, sc = 1 + .04 * L, r = q.w * .07; let [x, y, w, h] = pin(q, o, L, sc);
+    ctx.save(); ctx.shadowColor = `rgba(40,40,90,${.16 + .14 * L})`; ctx.shadowBlur = 20 + L * 18; ctx.shadowOffsetY = 8 + L * 8; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip(); ctx.drawImage(o.cv, x, y, w, h); ctx.restore(); q.box = [x, y, w, h, sc]; }
+  // the card under the pointer is drawn last, so it sits above its neighbours
+  if (hover) { const q = sl.find(s => s.i === hover.i), o = q && OFF[q.i]; if (o && (o.lift || 0) > .01) { const L = reduce ? 1 : o.lift, sc = 1 + .04 * L, r = q.w * .07; let [x, y, w, h] = pin(q, o, L, sc);
+    ctx.save(); ctx.shadowColor = `rgba(40,40,90,${.16 + .14 * L})`; ctx.shadowBlur = 20 + L * 18; ctx.shadowOffsetY = 8 + L * 8; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip(); ctx.drawImage(o.cv, x, y, w, h); ctx.restore(); } }
+  // soft top and bottom edges
+  if (!narrow) { const fe = HB + 46, ft = ctx.createLinearGradient(0, 0, 0, fe); ft.addColorStop(0, 'rgba(255,255,255,1)'); ft.addColorStop(HB / fe, 'rgba(255,255,255,1)'); ft.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = ft; ctx.fillRect(REG.x - 20, 0, REG.w + 40, fe); }
+  const fb = ctx.createLinearGradient(0, H - 70, 0, H); fb.addColorStop(0, 'rgba(255,255,255,0)'); fb.addColorStop(1, 'rgba(255,255,255,1)'); ctx.fillStyle = fb; ctx.fillRect(REG.x - 20, H - 70, REG.w + 40, 70);
+  placeLabels(sl); wlab.style.opacity = wall.style.opacity;
+  tip.style.opacity = 0;   // every cover already carries its name, so no tooltip
+}
+
+// the research sheet
+const modal = document.getElementById('modal'), sheet = document.getElementById('sheet');
+let SHEET = null;
+function mediaHTML(m) {
+  if (!m) return '<canvas aria-hidden="true"></canvas>';
+  const im = (n, cls, alt) => `<img class="${cls}" src="img/${esc(n)}.jpg" alt="${esc(alt)}">`;
+  if (m.type === 'wipe') return `<div class="media wipe">${im(m.a[0], 'a', m.a[1])}${im(m.b[0], 'b', m.b[1])}<span class="bar"></span><span class="lab la">${esc(m.a[1])}</span><span class="lab lb">${esc(m.b[1])}</span></div><p class="mcap">좌우로 움직여 비교해 보세요</p>`;
+  if (m.type === 'cycle') return `<div class="media cyc">${m.frames.map((f, i) => im(f[0], 'fr' + (i ? '' : ' on'), f[1])).join('')}</div><p class="mcap">${esc(m.frames[0][1])}</p><div class="dots">${m.frames.map((f, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="${i + 1}번째 그림"></button>`).join('')}</div>`;
+  if (m.type === 'pan') return `<div class="media">${im(m.img, 'pan', m.cap)}</div><p class="mcap">${esc(m.cap)}</p>`;
+  return '';
+}
+function openSheet(r) {
+  sheet.innerHTML = `<div class="cv">${mediaHTML(r.media)}${r.media ? '' : `<span class="cl" aria-hidden="true"><b>${esc(r.name)}</b><i>${esc(r.short)}</i></span>`}</div><div><button type="button" class="x" aria-label="${EN ? 'Close' : '닫기'}">×</button><p class="axis">${esc([r.axis, ...(r.also || [])].map(k => AX[k]).join(' · '))}</p><h3 id="m-t">${esc(r.name)}</h3><p class="venue">${esc(r.venue)}</p><p class="ttl">${esc(r.title)}</p><p class="line">${esc(EN ? r.en : r.line)}</p>${r.url ? `<a class="go" href="${esc(r.url)}">${EN ? 'Read the paper →' : '논문 보기 →'}</a>` : ''}</div>`;
+  sheet.querySelector('.x').addEventListener('click', closeSheet);
+  const cv = sheet.querySelector('canvas'), box = sheet.querySelector('.media');
+  SHEET = { r, cv, box, t0: performance.now(), k: 0, kt: performance.now(), manual: -1e9, pos: .5 };
+  if (box && r.media.type === 'wipe') box.addEventListener('pointermove', e => { const b = box.getBoundingClientRect(); SHEET.pos = cl((e.clientX - b.left) / b.width, .02, .98); SHEET.manual = performance.now(); });
+  if (box && r.media.type === 'cycle') sheet.querySelectorAll('.dots button').forEach((d, i) => d.addEventListener('click', () => { showFrame(i); SHEET.kt = performance.now() + 4000; }));
+  modal.classList.add('show'); modal.setAttribute('aria-hidden', 'false'); sheet.querySelector('.x').focus();
+}
+function showFrame(i) { if (!SHEET || !SHEET.box) return; const fr = SHEET.box.querySelectorAll('.fr'), ds = sheet.querySelectorAll('.dots button'); SHEET.k = i;
+  fr.forEach((f, j) => f.classList.toggle('on', j === i)); ds.forEach((d, j) => d.classList.toggle('on', j === i)); sheet.querySelector('.mcap').textContent = SHEET.r.media.frames[i][1]; }
+function closeSheet() { modal.classList.remove('show'); modal.setAttribute('aria-hidden', 'true'); SHEET = null; }
+modal.addEventListener('click', e => { if (e.target === modal) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+function sheetFrame(now) {
+  requestAnimationFrame(sheetFrame); if (!SHEET) return; const m = SHEET.r.media;
+  if (m && m.type === 'wipe') { const auto = now - SHEET.manual > 2500 && !reduce; if (auto) SHEET.pos += ((.5 + .38 * Math.sin((now - SHEET.t0) / 900)) - SHEET.pos) * .08;
+    const x = (SHEET.pos * 100).toFixed(2); SHEET.box.querySelector('.b').style.clipPath = `inset(0 0 0 ${x}%)`; SHEET.box.querySelector('.bar').style.left = x + '%'; return; }
+  if (m && m.type === 'cycle') { if (!reduce && now - SHEET.kt > (m.every || 2600)) { SHEET.kt = now; showFrame((SHEET.k + 1) % m.frames.length); } return; }
+  if (m && m.type === 'pan') { const img = SHEET.box.querySelector('.pan'), bw = SHEET.box.clientWidth, iw = img.offsetWidth; if (iw > bw) img.style.transform = `translateX(${-(iw - bw) * (.5 - .5 * Math.cos((now - SHEET.t0) / 3500))}px)`; return; }
+  const cv = SHEET.cv; if (!cv) return; const w = cv.clientWidth, h = cv.clientHeight; if (!w) return; const d = Math.min(devicePixelRatio || 1, 2);
+  if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1;
+  COVERS.scale(300 / w); COVERS.render(c, w, h, SHEET.r.id, now - SHEET.t0, now / 1000, reduce);
+}
+// the covers draw text on canvas, which never triggers a font download by itself; load every face they use first
+const FACES = ['400 14px Newsreader', '500 14px Newsreader', '400 10px Montserrat', '500 10px Montserrat', '600 10px Montserrat', '700 10px Montserrat'];
+Promise.all([document.fonts.ready, ...FACES.map(f => document.fonts.load(f).catch(() => {})), COVERS.preload()]).then(() => { measure(); requestAnimationFrame(frame); requestAnimationFrame(sheetFrame); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCL Teaching</title>
+<meta name="description" content="강의 목록입니다. 대학원, 학부, 그 밖의 강의가 세 묶음으로 나뉘고 강의마다 이름과 개설 연도가 가는 글씨로 한 줄씩 적혀 있습니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Montserrat:wght@300;400;500;600;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
+.tgrid .sec{margin-top:48px}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.clist li:first-child{border-top:1px solid var(--line)}
+.cn{font-weight:300}
+.cn a{text-decoration:underline;text-decoration-color:#C9D0DA;text-underline-offset:3px}
+.cn a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+.note{display:block;font-size:12.5px;color:var(--sub)}
+.term{font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+<a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Generative Computing Lab</span></a>
+<nav aria-label="주 메뉴"><a href="index.html">Home</a><a href="people.html">People</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a class="on" aria-current="page" href="teaching.html">Teaching</a><a href="join-us.html">Join Us</a><a class="lang" href="teaching.en.html" lang="en"><b>KO</b> / EN</a></nav>
+</div></header>
+<main class="wrap">
+<div class="ph"><h1>Teaching</h1></div><div class="tgrid"><section class="sec" aria-label="Graduate"><h2>Graduate</h2><ul class="clist"><li><span class="cn"><a href="https://gcl-inha.github.io/ece7115/">Large Language Models</a></span><span class="term">2026-</span></li><li><span class="cn">Vision-Language Models</span><span class="term">2025</span></li><li><span class="cn">Multimodal AI</span><span class="term">2025</span></li></ul></section><section class="sec" aria-label="Undergraduate"><h2>Undergraduate</h2><ul class="clist"><li><span class="cn">Deep Learning</span><span class="term">2025-</span></li><li><span class="cn">Python Programming</span><span class="term">2025-</span></li><li><span class="cn">Multimedia</span><span class="term">2025-</span></li><li><span class="cn">Computer Graphics</span><span class="term">2024</span></li><li><span class="cn">Creative Design for Engineering</span><span class="term">2024</span></li></ul></section><section class="sec" aria-label="Others"><h2>Others</h2><ul class="clist"><li><span class="cn"><a href="https://github.com/nmhkahn/deep_learning_tutorial">Deep Learning and its Applications</a><span class="note">at FastCampus</span></span><span class="term">2017</span></li></ul></section></div>
+</main>
+<footer><div class="wrap"><div><p class="fb"><img src="img/logo.png" alt=""><span>Generative Computing Lab</span></p><p>인하대학교 생성컴퓨팅 연구실 · 인천광역시 미추홀구 인하로 100</p></div><p>Copyright © 2025 - Generative Computing Lab at Inha University</p></div></footer>
+
+</body>
+</html>

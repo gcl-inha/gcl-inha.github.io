@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCL Research</title>
+<meta name="description" content="The research page: four pillars under one banner (trust and protection, intelligent generation, creative generation, generative AX), each with a fan of covers from its selected work, followed by a section per theme that explains its research directions in prose, with a band of selected work to scroll through.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Montserrat:wght@300;400;500;600;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.tag{margin:18px 0 0;padding-left:14px;border-left:3px solid var(--blue);font:500 17px/1.7 'IBM Plex Sans KR',Montserrat,sans-serif;color:var(--ink)}
+.tag em{font-style:normal;color:var(--blue);font-weight:600}
+.over .banner{margin:0;font:600 24px/1.35 'IBM Plex Sans KR',Montserrat,sans-serif;letter-spacing:-.02em}   /* a plain heading over the four pillars */
+.pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.pill{display:flex;flex-direction:column;padding:0 0 20px;background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:2px;text-decoration:none;color:var(--ink)}
+.fan{position:relative;height:210px;margin:0 0 6px}
+.fan canvas{position:absolute;left:50%;top:24px;width:116px;height:155px;margin-left:-58px;border-radius:10px;box-shadow:0 8px 20px rgba(40,40,90,.18);transform:translateX(var(--x)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pill:hover .fan canvas{transform:translateX(calc(var(--x) * 1.3)) rotate(calc(var(--r) * 1.25)) translateY(-4px)}
+.pill h3{margin:0;padding:0 18px;font:600 19px/1.35 'IBM Plex Sans KR',Montserrat,sans-serif;letter-spacing:-.01em}
+.pill .no{margin-right:6px;color:var(--c)}
+.pill ul{margin:10px 0 0;padding:0 18px 0 34px;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.pill .out{margin:auto 0 0;padding:12px 18px 0;font-size:14.5px;font-weight:600;color:var(--c)}
+.rgrid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 56px;margin-top:30px}
+.rside{position:sticky;top:84px;align-self:start;padding-top:62px}
+.rside ol{list-style:none;margin:0;padding:0}
+.rside a{display:block;padding:9px 0 9px 14px;border-left:2px solid var(--line);text-decoration:none;font:600 15.5px/1.35 'IBM Plex Sans KR',Montserrat,sans-serif;color:var(--muted)}
+.rside a small{display:block;font:500 13px Montserrat,sans-serif;color:var(--sub);margin-top:2px}
+.rside a .no{margin-right:6px}
+.rside a:hover,.rside a.on{color:var(--ink);border-left-color:var(--c)}
+.rside a.on .no{color:var(--c)}
+.theme{padding-top:62px;scroll-margin-top:20px}
+.thead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.thead h2{font:600 26px/1.3 'IBM Plex Sans KR',Montserrat,sans-serif;letter-spacing:-.02em}
+.thead .no{margin-right:8px;color:var(--c)}
+.thead .en{font-size:15px;font-weight:500;color:var(--sub)}
+.thead .out{margin:0;font-size:14.5px;font-weight:600;color:var(--c)}
+.prose{max-width:800px;margin-top:22px}
+.prose p{margin:0 0 16px;font-size:16.5px;line-height:1.9;color:var(--muted)}
+.prose p:first-child{padding-left:14px;border-left:3px solid var(--c);font-weight:500;color:var(--ink)}
+.sub h3{margin:0;font:600 16.5px/1.45 'IBM Plex Sans KR',Montserrat,sans-serif}
+.pts{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.75;color:var(--muted)}
+.ex{margin-top:12px;padding:12px 16px;background:var(--soft);border-radius:2px}
+.ex b{font-size:13.5px;font-weight:600}
+.ex ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.use{margin:12px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.use span{display:inline-block;margin-right:8px;font-weight:600;color:var(--ink)}
+.slider{position:relative;margin-top:28px;padding:14px 18px 4px;background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:2px}
+.slabel{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink)}
+.slabel span{margin-left:8px;font-weight:600;color:var(--sub)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px 8px 18px;margin:-8px -6px 0;scrollbar-width:thin}
+.track button{flex:none;width:150px;padding:0;border:0;background:none;cursor:pointer;scroll-snap-align:start}
+.track .cv{width:150px;height:200px;border-radius:12px;box-shadow:0 8px 20px rgba(40,40,90,.14);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.track .cv canvas{display:block;width:100%;height:100%;border-radius:inherit}
+.track button:hover .cv,.track button:focus-visible .cv{transform:translateY(-5px) scale(1.04);box-shadow:0 20px 36px -12px rgba(40,40,90,.4)}
+.track button:focus-visible{outline:none}.track button:focus-visible .cv{outline:2px solid var(--c);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.track .cv{transition:none}.track button:hover .cv{transform:none}}
+.slider .nav{position:absolute;top:122px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;box-shadow:0 4px 12px rgba(11,18,32,.12)}
+.slider .prev{left:-18px}.slider .next{right:-18px}
+.slider .nav:hover{color:var(--ink)}
+.slider .nav[hidden]{display:none}
+@media(max-width:1000px){.pills{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid{grid-template-columns:1fr}.rside{display:none}.thead{grid-template-columns:1fr}}
+@media(max-width:560px){.pills{grid-template-columns:1fr}.slider .nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+<a class="brand" href="index.en.html"><img src="img/logo.png" alt=""><span>Generative Computing Lab</span></a>
+<nav aria-label="Main menu"><a href="index.en.html">Home</a><a href="people.en.html">People</a><a class="on" aria-current="page" href="research.en.html">Research</a><a href="publications.en.html">Publications</a><a href="projects.en.html">Projects</a><a href="teaching.en.html">Teaching</a><a href="join-us.en.html">Join Us</a><a class="lang" href="research.html" lang="ko">KO / <b>EN</b></a></nav>
+</div></header>
+<main class="wrap">
+<div class="ph"><h1>Research</h1><p class="tag">We develop core technology that makes generative AI <em>safe</em>, <em>creative</em> and <em>intelligent</em>.</p><div class="lede"><p>Our mission is to advance Generative AI (Gen AI) to enhance productivity and benefit as many people as possible across various sectors of society and industry. We believe that improving Gen AI is not only about generating high-quality image or text, but rather this is about understanding how people interact with AI and how their actual work and life.</p>
+<p>We focus on developing intuitive, efficient, and controllable models that accurately reflect user intentions, driving innovation at scale. Our research revolves around four core pillars:</p></div></div>
+<section class="sec over" aria-labelledby="o-h"><h2 id="o-h" class="banner">Core technology for responsible and intelligent generative AI</h2><div class="pills"><a class="pill" href="#t-resp" style="--c:var(--resp)"><div class="fan" data-axis="resp"></div>
+<h3><span class="no">①</span>Trust / Protection</h3><ul><li>Data- and model-level protection</li><li>Reliability verification across generation and deployment</li></ul><p class="out">→ Trustworthy and responsible generative AI</p></a><a class="pill" href="#t-every" style="--c:var(--every)"><div class="fan" data-axis="every"></div>
+<h3><span class="no">②</span>Intelligent Generation</h3><ul><li>Precise controllable generation under multiple conditions</li><li>Self-verifying and self-correcting autonomous generation</li></ul><p class="out">→ Precise generation for expert use and automation</p></a><a class="pill" href="#t-creative" style="--c:var(--creative)"><div class="fan" data-axis="creative"></div>
+<h3><span class="no">③</span>Creative Generation</h3><ul><li>Element-wise style and personalization</li><li>Interactive creation controlled by the creator</li></ul><p class="out">→ Transforming content and media production workflows</p></a><a class="pill" href="#t-ax" style="--c:var(--ax)"><div class="fan" data-axis="ax"></div>
+<h3><span class="no">④</span>Generative AX</h3><ul><li>Constraint-preserving domain design generation</li><li>Synthetic data, image restoration, and visual assets</li></ul><p class="out">→ Industrial design, data, and visual asset transformation</p></a></div></section>
+<div class="rgrid"><aside class="rside"><nav aria-label="Research themes"><ol><li><a href="#t-resp" style="--c:var(--resp)"><span class="no">①</span>Trust / Protection</a></li><li><a href="#t-every" style="--c:var(--every)"><span class="no">②</span>Intelligent Generation</a></li><li><a href="#t-creative" style="--c:var(--creative)"><span class="no">③</span>Creative Generation</a></li><li><a href="#t-ax" style="--c:var(--ax)"><span class="no">④</span>Generative AX</a></li></ol></nav></aside>
+<div class="rmain"><section class="theme" id="t-resp" style="--c:var(--resp)" aria-labelledby="h-resp">
+<div class="thead"><h2 id="h-resp"><span class="no">①</span>Trust / Protection</h2><p class="out">→ Trustworthy and responsible generative AI</p></div>
+<div class="prose"><p>As generative AI spreads across creative and industrial domains, ensuring safety and trustworthiness matters as much as performance. We develop core technologies that raise trust across the entire generative AI lifecycle—from data and model protection to reliable generation and pre-deployment verification.</p><p>We develop practical methods that safeguard creative work and data from unauthorized training and imitation without degrading visual quality, fast enough to scale to large collections. Recognizing that protection effectiveness varies greatly across artworks, we also predict and tailor protection strength per image. Beyond image-level defense, we build model-level protection directly into open-weight models so that safeguards endure even under removal attempts.</p><p>Verifying how reliably protection and models behave in practice is equally central. Because retraining with the same setup can yield varying outcomes across runs, we design deployment protocols that evaluate reproducibility and failure risk at the level of the training recipe rather than relying on a single checkpoint score. Alongside techniques for provenance and safe data generation, this work builds the foundation for deploying generative AI confidently in high-stakes domains such as healthcare, finance, and the public sector.</p></div>
+<div class="slider" data-axis="resp"><p class="slabel">Selected work</p><div class="track" tabindex="0" aria-label="Trust / Protection selected work"></div><button type="button" class="nav prev" aria-label="Previous">‹</button><button type="button" class="nav next" aria-label="Next">›</button></div></section><section class="theme" id="t-every" style="--c:var(--every)" aria-labelledby="h-every">
+<div class="thead"><h2 id="h-every"><span class="no">②</span>Intelligent Generation</h2><p class="out">→ Precise generation for expert use and automation</p></div>
+<div class="prose"><p>While the visual quality of generative AI has advanced rapidly, faithfully realizing complex user intent remains difficult. We build generative models that follow intent precisely and verify their own outputs, supporting everything from fine-grained expert workflows to automated generation pipelines.</p><p>When intent cannot be captured by text alone, controllable multimodal generation lets users combine sketches, layouts, depth, colors, and styles in a single diffusion model without modifying the pretrained backbone. Expert users can steer structure and fine details intuitively and reach the exact result they want.</p><p>Self-verifying, self-correcting agentic generation breaks complex requests into objects, relations, attributes, and styles; the model checks whether each requirement is satisfied, corrects only the failing parts locally, and recomposes the scene. Exploring multiple candidates and refining them through feedback loops at inference time enables reliable automatic generation with minimal human intervention.</p></div>
+<div class="slider" data-axis="every"><p class="slabel">Selected work</p><div class="track" tabindex="0" aria-label="Intelligent Generation selected work"></div><button type="button" class="nav prev" aria-label="Previous">‹</button><button type="button" class="nav next" aria-label="Next">›</button></div></section><section class="theme" id="t-creative" style="--c:var(--creative)" aria-labelledby="h-creative">
+<div class="thead"><h2 id="h-creative"><span class="no">③</span>Creative Generation</h2><p class="out">→ Transforming content and media production workflows</p></div>
+<div class="prose"><p>We envision generative AI not as a replacement for creators, but as a collaborator working alongside them. For creators to move past repetitive tasks and focus on expression, they must be able to understand and directly steer what AI generates.</p><p>We decompose style into the perceptual elements creators actually work with—color, texture, structure, brushwork, and pattern rhythm. Separating these elements makes it possible to learn hard-to-describe styles from a single image, compose new styles by combining attributes across multiple references, and adjust texture and color independently in real time. Creator-in-the-loop interactive generation is at the heart of this research.</p><p>In real content and media production settings like webtoons, where large volumes of scenes must maintain consistent quality, data-centric design is just as critical as model architecture. Through stylization methods that preserve diverse subject traits and visual consistency, we aim to elevate both productivity and expressive quality in media creation.</p></div>
+<div class="slider" data-axis="creative"><p class="slabel">Selected work</p><div class="track" tabindex="0" aria-label="Creative Generation selected work"></div><button type="button" class="nav prev" aria-label="Previous">‹</button><button type="button" class="nav next" aria-label="Next">›</button></div></section><section class="theme" id="t-ax" style="--c:var(--ax)" aria-labelledby="h-ax">
+<div class="thead"><h2 id="h-ax"><span class="no">④</span>Generative AX</h2><p class="out">→ Industrial design, data, and visual asset transformation</p></div>
+<div class="prose"><p>Despite the rapid progress of general-purpose generative AI, industrial and domain-specific settings with strict specifications, high precision requirements, or scarce data rarely work out of the box. We redesign generative AI around real-world domain constraints to drive practical AI transformation (AX).</p><p>In structured problems such as spatial layout or industrial design, visually plausible outputs alone are not enough if key specifications are violated. By combining language models with mathematical optimization and verification, we build design generation frameworks that preserve domain rules and hard requirements end to end.</p><p>We also advance the visual data and imaging technologies that underpin field deployment. From data augmentation and synthetic data for data-scarce environments, to lightweight models that restore degraded imagery with minimal computation, to generating multi-view, multi-focus light-field scenes directly from text, we focus on raising the quality and efficiency of visual assets for real-world applications.</p></div>
+<div class="slider" data-axis="ax"><p class="slabel">Selected work</p><div class="track" tabindex="0" aria-label="Generative AX selected work"></div><button type="button" class="nav prev" aria-label="Previous">‹</button><button type="button" class="nav next" aria-label="Next">›</button></div></section></div></div>
+<div class="modal" id="modal" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-t" id="sheet"></div></div>
+</main>
+<footer><div class="wrap"><div><p class="fb"><img src="img/logo.png" alt=""><span>Generative Computing Lab</span></p><p>Generative Computing Lab, Inha University · 100 Inha-ro, Michuhol-gu, Incheon, Korea</p></div><p>Copyright © 2025 - Generative Computing Lab at Inha University</p></div></footer>
+<script>window.LANG = "en";</script>
+<script src="papers.js"></script>
+<script src="covers.js"></script>
+<script src="research.js"></script>
+</body>
+</html>

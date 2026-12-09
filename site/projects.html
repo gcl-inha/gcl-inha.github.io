@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCL Projects</title>
+<meta name="description" content="연구 과제 페이지입니다. 진행 중인 과제와 종료된 과제가 역할, 기간, 제목, 영문 제목, 지원 기관과 함께 한 줄씩 이어집니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Montserrat:wght@300;400;500;600;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+h2 .cnt{margin-left:10px;font:600 13px Montserrat,sans-serif;color:var(--sub);vertical-align:3px}
+.role{display:inline-block;margin-right:8px;padding:0 7px;font:600 11.5px/1.7 'IBM Plex Sans KR',Montserrat,sans-serif;color:var(--muted);background:var(--soft);border-radius:2px}
+.role.lead{color:#fff;background:var(--blue)}
+.pj{display:grid;grid-template-columns:210px minmax(0,1fr);gap:6px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+.sec>h2+.pj{border-top:1px solid var(--line)}
+.pjrole{margin:3px 0 0;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.pj h3{margin:0;font:600 17px/1.45 'IBM Plex Sans KR',Montserrat,sans-serif;letter-spacing:-.01em}
+.pj .en{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+.pj .fund{margin:4px 0 0;font-size:13px;color:var(--sub);line-height:1.55}
+@media(max-width:700px){.pj{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+<a class="brand" href="index.html"><img src="img/logo.png" alt=""><span>Generative Computing Lab</span></a>
+<nav aria-label="주 메뉴"><a href="index.html">Home</a><a href="people.html">People</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a class="on" aria-current="page" href="projects.html">Projects</a><a href="teaching.html">Teaching</a><a href="join-us.html">Join Us</a><a class="lang" href="projects.en.html" lang="en"><b>KO</b> / EN</a></nav>
+</div></header>
+<main class="wrap">
+<div class="ph"><h1>Projects</h1></div><section class="sec" aria-label="On-going"><h2>On-going<span class="cnt">3</span></h2><article class="pj"><p class="pjrole"><span class="role lead">책임</span>2026.09 ~ 2028.08</p>
+<div><h3>생성형 AI로부터 이미지를 보호하기 위한 모델과 창작자의 협력적 정렬 원천 기술 개발</h3><p class="en">Cooperative Alignment of Models and Users for Protecting Images from Generative AI</p><p class="fund">핵심연구 (기본연구) | funded by National Research Foundation of Korea (NRF)</p></div></article><article class="pj"><p class="pjrole"><span class="role ">참여</span>2024.09 ~ 2027.12</p>
+<div><h3>산업융합형 멀티모달 생성인공지능 인재양성사업</h3><p class="en">Developing Multimodal Generative AI Talent for Industrial Convergence</p><p class="fund">생성AI | funded by the Korea government (IITP)</p></div></article><article class="pj"><p class="pjrole"><span class="role ">참여</span>2024.09 ~ 2027.08</p>
+<div><h3>BK21 산업융합형 차세대 인공지능 혁신인재 교육연구단</h3><p class="en">BK21 Pioneer Program in Next-generation Artificial Intelligence for Industrial Convergence</p><p class="fund">교육부 4단계 BK21 사업 | funded by National Research Foundation of Korea (NRF)</p></div></article></section><section class="sec" aria-label="Completed"><h2>Completed<span class="cnt">1</span></h2><article class="pj"><p class="pjrole"><span class="role ">참여</span>2024.09 ~ 2025.12</p>
+<div><h3>인공지능융합연구센터 / 인공지능융합혁신대학원사업</h3><p class="en">Artificial Intelligence Convergence Research Center</p><p class="fund">funded by the Korea government (IITP)</p></div></article></section>
+</main>
+<footer><div class="wrap"><div><p class="fb"><img src="img/logo.png" alt=""><span>Generative Computing Lab</span></p><p>인하대학교 생성컴퓨팅 연구실 · 인천광역시 미추홀구 인하로 100</p></div><p>Copyright © 2025 - Generative Computing Lab at Inha University</p></div></footer>
+
+</body>
+</html>
