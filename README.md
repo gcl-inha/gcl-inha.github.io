@@ -11,7 +11,8 @@
   - `research.js`, `site.css`: Research 페이지의 동작과 안쪽 페이지 공통 스타일.
   - `people.html`, `research.html` 등 안쪽 페이지와 그 `.en.html`: `bin/build2.py`가 `content/`에서 만든다.
   - `join-us/`, `people/`, `en/…` 같은 폴더: 예전 MkDocs 주소를 새 페이지로 넘겨 준다.
-- `content/data/*.yml`, `content/docs/*.md`: 뉴스, 구성원, 논문, 과제, 강의, 소개 글의 원본.
+- `content/data/*.yml`: 뉴스, 구성원, 논문, 과제, 강의의 원본.
+- `content/docs/research*.md`, `content/docs/join-us*.md`: Research 소개 글과 Join Us 본문의 원본.
 - `content/docs/assets/papers/`: Publications의 논문 대표 그림.
 - `bin/build2.py`: 안쪽 페이지 생성 스크립트. `bin/prose.py`에 Research 테마 설명 글이 있다.
 - `bin/prep10.py`: 논문 그림을 잘라 카드용 그림을 만들던 스크립트. 원본 그림 폴더가 저장소에 없어서 지금은 기록용이다.
