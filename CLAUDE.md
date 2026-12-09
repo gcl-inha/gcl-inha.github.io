@@ -21,6 +21,10 @@ cd site && python3 -m http.server 8000
 
 Run the build before committing so `site/` matches what CI produces. `.github/workflows/pages.yml` runs the same build and publishes `site/`. Pull before editing; other machines and agents push too.
 
+## Design
+
+The look aims at Toss: light, clean and calm, with generous space and few lines. The research cards carry the colour and the motion; the rest of the site stays quiet and typographic. All cards share one grammar (described in `covers.js`), so a new card should look like it belongs to the set. A university lab site first: readable text and an honest, simple structure come before decoration.
+
 ## Rules
 
 - Korean and English pages come in pairs; change both.
