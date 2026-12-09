@@ -75,7 +75,7 @@ ppl = D('people')
 PEOPLE_CSS = '''.prof{margin-top:28px}
 .pn{margin:0;font:500 30px/1.15 Newsreader,serif;letter-spacing:-.015em}
 .kn{margin-left:8px;font:500 15px 'IBM Plex Sans KR',sans-serif;color:var(--muted);letter-spacing:0}
-.pt{margin:6px 0 0;color:var(--muted);font-size:14px}
+.pt{margin:6px 0 0;color:var(--muted);font-size:15px}
 .ic{display:flex;flex-wrap:wrap;gap:0}
 .ic a{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--sub);transition:color .15s,background .15s}
 .ic a:hover{color:var(--blue);background:var(--soft)}
@@ -83,11 +83,11 @@ PEOPLE_CSS = '''.prof{margin-top:28px}
 .prof .ic{margin:6px 0 0 -7px}.prof .ic a{width:32px;height:32px}.prof .ic svg{width:18px;height:18px}
 h2 .cnt{margin-left:10px;font:600 13px Montserrat,sans-serif;color:var(--sub);vertical-align:3px}
 /* people as a typographic list: a hairline above each name, no boxes */
-.pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 36px}
-.pc{padding-top:12px;border-top:1px solid var(--line)}
-.pc .nm{margin:0;font-size:15px;font-weight:500;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pc .nm .kn{font-size:13.5px;margin-left:6px}
-.pc .role{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:1px;font-size:12px;line-height:1.5;color:var(--sub)}
+.pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 36px}
+.pc{padding-top:12px;border-top:1px solid var(--line);min-width:0}
+.pc .nm{margin:0;font-size:16px;font-weight:500;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .nm .kn{font-size:14.5px;margin-left:6px}
+.pc .role{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:1px;font-size:13px;line-height:1.5;color:var(--sub)}
 .pc .role a{color:var(--muted)}
 .pc .ic{margin:2px 0 0 -6px;min-height:24px}
 .pc .ic a{width:24px;height:24px}
@@ -187,7 +187,7 @@ def join_page(lang):
     body = f'<div class="ph"><h1>Join Us</h1></div><div class="jgrid"><article class="prose">{htm}</article><aside class="jside">{toc}{contact}</aside></div>'
     page('join-us', lang, 'GCL Join Us', '연구실 지원 안내 페이지입니다. 대학원생과 학부연구생 모집 안내, 지원 전 참고 사항, 연구에 대한 자세, 자주 묻는 질문이 이어지고, 오른쪽에 차례와 지원 연락처가 붙어 있습니다.' if lang == 'ko' else 'How to join the lab: what the lab works on, how to apply, and the contact address, with a contact box on the right.', body,
          '''.jgrid{display:grid;grid-template-columns:minmax(0,760px) minmax(0,260px);justify-content:space-between;gap:40px;margin-top:20px}
-.prose{font-size:14.5px;line-height:1.85;color:#22304a}
+.prose{font-size:16px;line-height:1.85;color:#22304a}
 .prose>p:first-child{margin-top:0}
 .prose h2{margin:48px 0 0;font:600 21px/1.35 'IBM Plex Sans KR',Montserrat,sans-serif;letter-spacing:-.01em;scroll-margin-top:80px}
 .prose h2:first-child{margin-top:0}
@@ -264,15 +264,15 @@ def pubs_page(lang):
 .plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .plist li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 26px;padding:16px 0;border-bottom:1px solid var(--line)}
 .th img{display:block;width:100%;aspect-ratio:5/2;object-fit:cover;border:1px solid var(--line);border-radius:2px;background:var(--soft)}
-.pt{margin:0;font-size:15px;font-weight:600;line-height:1.5}
-.au{margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.65}
+.pt{margin:0;font-size:16px;font-weight:600;line-height:1.5}
+.au{margin:5px 0 0;font-size:14px;color:var(--muted);line-height:1.65}
 .au a{text-decoration:none}
 .au a:hover{color:var(--ink)}
 .lm{text-decoration:none;border-bottom:1.5px dashed #8fa4be;color:var(--ink)}
 .lm:hover{border-bottom-style:solid}
-.ve{margin:4px 0 0;font-size:13px;color:var(--ink);font-style:italic}
+.ve{margin:4px 0 0;font-size:14px;color:var(--ink);font-style:italic}
 .ve b{font-style:normal;font-weight:600}
-.pl{display:flex;flex-wrap:wrap;gap:2px 16px;margin:6px 0 0;font-size:12.5px;font-weight:500}
+.pl{display:flex;flex-wrap:wrap;gap:2px 16px;margin:6px 0 0;font-size:13.5px;font-weight:500}
 .pl a{color:var(--muted);text-decoration:underline;text-decoration-color:#C9D0DA;text-underline-offset:3px}
 .pl a:hover{color:var(--blue);text-decoration-color:var(--blue)}
 @media(max-width:760px){.plist li{grid-template-columns:1fr}.th img{max-width:320px}}''')
