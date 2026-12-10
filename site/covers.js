@@ -47,9 +47,9 @@ window.COVERS = (() => {   // every card follows one grammar (see 'the card gram
   function tag(c, S, text, F, a = 1, right = false) {   // a small white pill in the stage's top corner
     if (a <= 0) return; F *= Math.min(K, 1.4); c.save(); c.globalAlpha = a; c.font = `500 ${Math.round(F * .8)}px Montserrat, sans-serif`; const w = c.measureText(text).width + F * 1.1, h = F * 1.6, x = right ? S.x + S.w - w - F * .55 : S.x + F * .55, y = S.y + F * .55;
     c.fillStyle = 'rgba(255,255,255,.93)'; rr(c, x, y, w, h, h / 2); c.fill(); c.fillStyle = INK; c.textBaseline = 'middle'; c.fillText(text, x + F * .55, y + h / 2 + .5); c.restore(); }
-  function pill(c, x, y, text, F, a = 1, o = {}) {   // centred on the band's line; returns its right edge
-    F *= K; c.save(); c.font = `${o.w || 500} ${Math.round(F * .92)}px Montserrat, sans-serif`; const ic = o.icon ? F * 1.15 : 0, w = c.measureText(text).width + F * 1.3 + ic, h = F * 1.95, x0 = o.right ? x - w : x;
-    if (a > 0) { c.globalAlpha = a; c.fillStyle = o.bg || tint(); rr(c, x0, y - h / 2, w, h, h / 2); c.fill(); c.fillStyle = o.fg || accent(); c.textBaseline = 'middle'; c.fillText(text, x0 + F * .65 + ic, y + .5);
+  function pill(c, x, y, text, F, a = 1, o = {}) {   // centred on the band's line; returns its right edge. o.wd fixes the width, with the text centred in it
+    F *= K; c.save(); c.font = `${o.w || 500} ${Math.round(F * .92)}px Montserrat, sans-serif`; const ic = o.icon ? F * 1.15 : 0, tw = c.measureText(text).width, w = o.wd || tw + F * 1.3 + ic, h = F * 1.95, x0 = o.right ? x - w : x;
+    if (a > 0) { c.globalAlpha = a; c.fillStyle = o.bg || tint(); rr(c, x0, y - h / 2, w, h, h / 2); c.fill(); c.fillStyle = o.fg || accent(); c.textBaseline = 'middle'; c.fillText(text, x0 + ic + (w - tw - ic) / 2, y + .5);
       if (o.icon) { const k = o.ip ?? 1, cx = x0 + F * .65 + F * .42, r = F * .42 * pop(k); if (r > 0) { c.strokeStyle = o.fg || accent(); c.lineWidth = Math.max(1.6, F * .17); c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(cx - r, y); c.lineTo(cx - r * .3, y + r * .7); c.lineTo(cx + r, y - r * .7); c.stroke(); } } }
     c.restore(); return o.right ? x0 : x0 + w; }
   const pillW = (c, t, F, o) => { c.save(); c.font = `${(o && o.w) || 500} ${Math.round(F * K * .92)}px Montserrat, sans-serif`; const w = c.measureText(t).width + F * K * 1.3 + (o && o.icon ? F * K * 1.15 : 0); c.restore(); return w; };
@@ -379,10 +379,11 @@ window.COVERS = (() => {   // every card follows one grammar (see 'the card gram
       zh(R.x, split, 'im-pg', 'im-pgd-a.png'); zh(split, R.x + R.w, 'im-imp', 'im-impd-a.png'); c.fillStyle = '#fff'; c.fillRect(split - .6, R.y, 1.2, R.h); c.restore();
       c.save(); c.globalAlpha = lens; c.lineCap = 'round'; c.shadowColor = 'rgba(0,0,0,.3)'; c.shadowBlur = 8; c.shadowOffsetY = 2; c.strokeStyle = '#2b3a55'; c.lineWidth = Math.max(4, lr * .2); c.beginPath(); c.moveTo(lx + lr * .8, ly + lr * .8); c.lineTo(lx + lr * 1.3, ly + lr * 1.3); c.stroke();
       c.strokeStyle = '#fff'; c.lineWidth = Math.max(3, lr * .12); c.beginPath(); c.arc(lx, ly, lr, 0, 6.2832); c.stroke(); c.restore(); }
-    // under each half, its name
-    const k0 = K, put = (txt, cx, a, o) => { if (a <= 0) return; let w = pillW(c, txt, F, o); if (w > S.w * .44) { K *= S.w * .44 / w; w = S.w * .44; } pill(c, cx - w / 2, Y, txt, F, a, o); K = k0; };
-    put('PhotoGuard', S.x + S.w * .25, a1, { bg: 'rgba(10,26,51,.08)', fg: 'rgba(10,26,51,.7)', w: 600 });
-    put('Impasto', S.x + S.w * .75, live ? 1 : a2, { bg: 'rgba(49,130,246,.15)', fg: TBLUE, w: 600 });
+    // under each half, its name: two pills of one size meeting at the split, the longer name setting the lettering and the width for both
+    const k0 = K, PG = { bg: 'rgba(10,26,51,.08)', fg: 'rgba(10,26,51,.7)', w: 600 }, IM = { bg: 'rgba(49,130,246,.15)', fg: TBLUE, w: 600 }, room = W * .86;
+    const wid = () => Math.max(pillW(c, 'PhotoGuard', F, PG), pillW(c, 'Impasto', F, IM)), gap = () => F * K * .32;
+    if (2 * wid() + gap() > room) K *= room / (2 * wid() + gap()); const pw = wid(), mid = S.x + S.w / 2, g = gap();
+    if (a1 > 0) pill(c, mid - g / 2 - pw, Y, 'PhotoGuard', F, a1, { ...PG, wd: pw }); if (live || a2 > 0) pill(c, mid + g / 2, Y, 'Impasto', F, live ? 1 : a2, { ...IM, wd: pw }); K = k0;
   }
 
   // ---------------- DiffBlender: three examples from Fig. 1; any mix of conditions goes into one model, one picture comes out ----------------

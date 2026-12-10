@@ -117,7 +117,7 @@ footer p{margin:0}
  .pin{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}
  .body{position:static;order:1;display:block}
  .text{width:auto;margin:0}
- #wall{position:relative;order:2;height:min(130vw,640px);margin-top:20px}
+ #wall{position:relative;order:2;height:min(100vw,400px);margin-top:20px}
  .sheet{grid-template-columns:1fr;gap:16px;padding:18px}
  .sheet .cv:has(canvas){max-width:240px}
  .media{max-width:100%}
@@ -191,8 +191,9 @@ const keyOf = (o, now) => { if (reduce) return 1; const [p, f] = COVERS.state(o.
 function renderCover(o, w, h, now) {
   const d = Math.min(devicePixelRatio || 1, 2);
   if (o.w !== w || o.h !== h) { o.w = w; o.h = h; o.cv.width = Math.round(w * d); o.cv.height = Math.round(h * d); }
-  const c = o.cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-  COVERS.scale(300 / w); COVERS.render(c, w, h, o.r.id, now + o.phase, now / 1000, reduce);
+  const s = narrow && w < 176 ? w / 176 : 1;   // on a phone a cover is the wide screen's 176px cover drawn smaller, lettering included, so its parts keep their places
+  const c = o.cv.getContext('2d'); c.setTransform(d * s, 0, 0, d * s, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  COVERS.scale(300 / (w / s)); COVERS.render(c, w / s, h / s, o.r.id, now + o.phase, now / 1000, reduce);
 }
 
 // the wall
@@ -206,10 +207,10 @@ function measure() {
   narrow = innerWidth <= 820; HB = narrow ? 0 : document.querySelector('header').offsetHeight;
   const pr = wall.getBoundingClientRect(), tr = textEl.getBoundingClientRect(), pad = Math.max(innerWidth * .04, 20), bw = document.querySelector('.body .wrap'), br = bw.getBoundingClientRect(), right = br.right - parseFloat(getComputedStyle(bw).paddingRight) - pr.left;
   // the wall stays inside the same centred column as the header and the news, so wide screens get margins on both sides instead of bigger covers
-  REG = narrow ? { x: pad, w: W - 2 * pad, n: 2 } : { x: tr.right - pr.left + 56, w: right - (tr.right - pr.left + 56), n: 3 };
+  REG = narrow ? { x: pad, w: W - 2 * pad, n: (W - 2 * pad - 28) / 3 >= 150 ? 3 : 2 } : { x: tr.right - pr.left + 56, w: right - (tr.right - pr.left + 56), n: 3 };
   if (!narrow && (REG.w - 28) / 3 < 150) REG.n = 2;   // on a narrow window, two wider columns rather than three cramped ones
   // cards stay a modest size on wide screens; the wall keeps to the right of its column
-  const g = 14, cw0 = (REG.w - g * (REG.n - 1)) / REG.n, cw = narrow ? cw0 : Math.min(cw0, 176), ch = cw * 4 / 3, x0 = REG.x + REG.w - (cw * REG.n + g * (REG.n - 1));
+  const g = 14, cw0 = (REG.w - g * (REG.n - 1)) / REG.n, cw = Math.min(cw0, narrow && REG.n === 2 ? 128 : 176), ch = cw * 4 / 3, x0 = REG.x + (REG.w - (cw * REG.n + g * (REG.n - 1))) * (narrow ? .5 : 1);   // on a phone, two small columns centred under the text; a tablet gets three
   wlab.style.left = wall.offsetLeft + 'px'; wlab.style.top = wall.offsetTop + 'px'; wlab.style.width = W + 'px'; wlab.style.height = H + 'px'; wlab.style.setProperty('--t', Math.max(10.5, cw * .086).toFixed(1) + 'px'); wlab.style.setProperty('--v', Math.max(8.5, cw * .06).toFixed(1) + 'px'); for (const k in NMC) delete NMC[k];
   COLS = Array.from({ length: REG.n }, (_, k) => ({ x: x0 + k * (cw + g), w: cw, h: ch, g, v: [16, -12, 20][k] * (narrow ? .7 : 1), order: SEQ.filter((_, i) => i % REG.n === k), off: Math.random() * ch }));   // each column flows through its own share, so no paper shows twice at once
 }
