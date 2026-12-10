@@ -15,7 +15,7 @@ window.COVERS = (() => {   // every card follows one grammar (see 'the card gram
   }
   // Grounds come from the paper's theme: one colour family per theme, and within it each cover has its own hue and depth,
   // so a theme reads as a series of related prints rather than one flat colour. [hue, saturation, depth]
-  const FAMILY = { pdm: [250, 34, 0], patina: [266, 30, 2], beyond: [238, 36, 1], recipe: [278, 26, 2], tmm: [290, 30, 0], impasto: [304, 32, 1],
+  const FAMILY = { leaderboard: [244, 32, 2], pdm: [250, 34, 0], patina: [266, 30, 2], beyond: [238, 36, 1], recipe: [278, 26, 2], tmm: [290, 30, 0], impasto: [304, 32, 1],
     refocus: [204, 40, 1], diffblender: [218, 44, 0], decor: [228, 34, 2],
     webtoonme: [344, 36, 1], stylecomposer: [356, 38, 0], dreamstyler: [10, 40, 2], cartoon: [24, 44, 1], aespa: [38, 46, 0],
     warehouse: [136, 26, 1], t2lf: [152, 32, 0], cutblur: [168, 24, 2], carn: [184, 36, 1] };
@@ -543,10 +543,63 @@ window.COVERS = (() => {   // every card follows one grammar (see 'the card gram
 
   // ---------------- FastProtect: pictures ride a belt; a shield stamp comes down on each one, once ----------------
 
+  // ---------------- Protection Leaderboard: a dated record rescored as new purifiers arrive, then the whole board re-sorted ----------------
+  // After Fig. 1 and Fig. 3c of the position paper, told for an anonymous protection: it holds every purifier in the suite when released
+  // (purification score 3); each time a newer purifier enters the suite (v2, v3) the record is rescored, 3 to 2 to 1. The leaderboard then
+  // rescores every registered protection against suite v3 and re-sorts them. The board's scores are illustrative, not any real tool's.
+  const LBK = [[9, 2], [16, 1]], LBM = 19, LBR = [['A', 3, 1], ['B', 2, 2], ['C', 2, 2], ['D', 1, 0]];   // [month, score after]; [name, score on v1, score on v3]
+  const LBA = [...LBR].sort((a, b) => b[2] - a[2] || (a[0] < b[0] ? -1 : 1)).map((q) => q[0]);   // the order on v3
+  function leaderboard(c, W, H, p) {
+    ground(c, W, H); const S = STAGE(W, H), F = fz(W), Y = bandY(W, H), pad = S.w * .1, big = K <= 1.15, x0 = S.x + pad, x1 = S.x + S.w - pad;
+    const mo = LBM * cl((p - .08) / .4), score = LBK.reduce((v, [m, nv]) => mo >= m ? nv : v, 3), ver = 1 + LBK.filter(([m]) => mo >= m).length, ga = seg(p, 0, .08), sw = seg(p, .52, .62);
+    const caption = (t, al) => { c.save(); c.globalAlpha = al; c.fillStyle = 'rgba(10,26,51,.5)'; c.font = `500 ${Math.round(F * .82)}px Montserrat, sans-serif`; c.fillText(t, x0, S.y + pad + F * .55); c.restore(); };
+    // first the record of one protection: a step line that falls at each new purifier
+    const chart = (al) => {
+      const yt = S.y + S.h * .46, yb = S.y + S.h - pad * (big ? 1.9 : 1.1), X = (m) => x0 + (x1 - x0) * m / LBM, Yv = (v) => yb - (yb - yt) * v / 3, r = Math.max(2.6, S.w * .024);
+      c.save(); c.globalAlpha = al * ga; for (let v = 0; v <= 3; v++) { c.fillStyle = v ? 'rgba(10,26,51,.07)' : 'rgba(10,26,51,.18)'; c.fillRect(x0, Math.round(Yv(v)) - .5, x1 - x0, 1); } c.restore();
+      LBK.forEach(([m]) => { const a = seg(mo, m, m + 1.5); if (a <= 0) return; const x = Math.round(X(m)) + .5; c.save(); c.globalAlpha = al * a; c.strokeStyle = 'rgba(240,68,82,.45)'; c.lineWidth = 1; c.setLineDash([2, 2.5]); c.beginPath(); c.moveTo(x, yt - (yb - yt) * .14); c.lineTo(x, yb); c.stroke(); c.restore(); });
+      if (mo > 0) { const pts = [[0, 3]]; let v = 3; for (const [m, nv] of LBK) { if (mo < m) break; pts.push([m, v], [m, nv]); v = nv; } pts.push([mo, v]);
+        const path = () => { c.beginPath(); pts.forEach(([m, q], i) => c[i ? 'lineTo' : 'moveTo'](X(m), Yv(q))); };
+        c.save(); c.globalAlpha = al; path(); c.lineTo(X(mo), Yv(0)); c.lineTo(X(0), Yv(0)); c.closePath(); c.fillStyle = tint(.13); c.fill();
+        path(); c.strokeStyle = accent(52); c.lineWidth = Math.max(1.6, S.w * .016); c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke();
+        c.fillStyle = '#fff'; c.lineWidth = Math.max(1.4, r * .5); c.beginPath(); c.arc(X(mo), Yv(v), r * .9, 0, 6.2832); c.fill(); c.stroke(); c.restore(); }
+      c.save(); c.globalAlpha = al * ga; c.fillStyle = accent(52); c.beginPath(); c.arc(X(0), Yv(3), r, 0, 6.2832); c.fill(); c.restore();
+      LBK.forEach(([m], i) => { const k = cl((mo - m) / .8); if (k <= 0) return; const q = r * 1.1 * pop(k), x = X(m), y = Yv(i ? LBK[i - 1][1] : 3);
+        c.save(); c.globalAlpha = al; c.strokeStyle = TRED; c.lineWidth = Math.max(1.5, r * .6); c.lineCap = 'round'; c.beginPath(); c.moveTo(x - q, y - q); c.lineTo(x + q, y + q); c.moveTo(x + q, y - q); c.lineTo(x - q, y + q); c.stroke(); c.restore(); });
+      if (big) { c.save(); c.globalAlpha = al * ga; c.fillStyle = 'rgba(10,26,51,.5)'; c.font = `500 ${Math.round(F * .72)}px Montserrat, sans-serif`; c.textBaseline = 'top'; c.fillText('v1', x0, yb + F * .45); c.textAlign = 'center'; LBK.forEach(([m], i) => c.fillText(`v${i + 2}`, X(m), yb + F * .45)); c.restore(); }
+      caption('Protection A', al * ga);
+      c.save(); c.globalAlpha = al * ga; c.fillStyle = INK; c.font = `600 ${Math.round(F * 2.1)}px Montserrat, sans-serif`; c.fillText(`${score}`, x0, S.y + pad + F * 2.8); const nw = c.measureText(`${score}`).width;
+      c.font = `500 ${F}px Montserrat, sans-serif`; c.fillText('of 3', x0 + nw + F * .4, S.y + pad + F * 2.8); c.restore();
+    };
+    // then the board: every protection rescored on the new suite, and the rows move to their new places
+    const board = (al) => {
+      const drain = seg(p, .64, .72), red = 1 - seg(p, .76, .84), sort = seg(p, .76, .9), y0 = S.y + pad + F * 1.6, rh = (S.y + S.h - pad * .8 - y0) / 4, xa = x0 + F * 1.2;
+      caption('Leaderboard', al);
+      c.save(); c.globalAlpha = al; c.textBaseline = 'middle'; c.font = `600 ${Math.round(F * .9)}px Montserrat, sans-serif`;
+      for (let i = 0; i < 4; i++) { const y = y0 + rh * (i + .5); c.fillStyle = 'rgba(10,26,51,.4)'; c.fillText(`${i + 1}`, x0, y); if (i) { c.fillStyle = 'rgba(10,26,51,.07)'; c.fillRect(xa, Math.round(y0 + rh * i) - .5, x1 - xa, 1); } }
+      [...LBR.filter((q) => q[0] !== 'A'), LBR[0]].forEach(([n, s0, s1]) => { const i = LBR.findIndex((q) => q[0] === n), j = LBA.indexOf(n), y = y0 + rh * (i + (j - i) * sort + .5), me = n === 'A';
+        const rad = Math.min(rh * .3, F * .9), cx = xa + rad, xs = cx + rad + F * .6, g = Math.max(1.5, S.w * .012), sw3 = (x1 - xs - 2 * g) / 3, sh = Math.max(4, rh * .26), sv = s0 + (s1 - s0) * drain;
+        if (me) { c.fillStyle = tint(.12); rr(c, xa - rad * .5, y - rh * .42, x1 - xa + rad, rh * .84, rh * .2); c.fill(); }
+        c.fillStyle = me ? accent(52) : 'rgba(10,26,51,.28)'; c.beginPath(); c.arc(cx, y, rad, 0, 6.2832); c.fill();
+        c.save(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = `600 ${Math.round(rad * 1.15)}px Montserrat, sans-serif`; c.fillText(n, cx, y + .5); c.restore();
+        for (let k = 0; k < 3; k++) { const x = xs + k * (sw3 + g), y1 = y - sh / 2, on = cl(sv - k), lost = cl(s0 - k);
+          c.fillStyle = 'rgba(10,26,51,.08)'; rr(c, x, y1, sw3, sh, sh / 2); c.fill();
+          if (lost > on && drain > 0 && red > 0) { c.save(); c.globalAlpha = al * red; c.fillStyle = TRED; rr(c, x, y1, sw3 * lost, sh, sh / 2); c.fill(); c.restore(); }
+          if (on > 0) { c.fillStyle = me ? accent(52) : 'rgba(10,26,51,.3)'; rr(c, x, y1, Math.max(sh, sw3 * on), sh, sh / 2); c.fill(); } } });
+      c.restore();
+    };
+    stage(c, S); inStage(c, S);
+    if (sw < 1) { c.save(); c.translate(0, -sw * S.h * .06); chart(1 - sw); c.restore(); }
+    if (sw > 0) { c.save(); c.translate(0, (1 - sw) * S.h * .06); board(sw); c.restore(); }
+    c.restore();
+    // the band: the suite the record was last scored on
+    pillNote(c, S, Y, `Suite v${ver}`, { w: 600 }, null, F, seg(p, .04, .12));
+  }
+
   // ms to form, and ms to rest on the finished state (live covers keep moving while they rest)
-  const timing = { warehouse: [11000, 8000], decor: [11000, 8000], pdm: [6500, 7000], patina: [6000, 10200], beyond: [6000, 9000], recipe: [9000, 8000], stylecomposer: [4500, 16800], refocus: [15000, 7000], t2lf: [8500, 11000],
+  const timing = { warehouse: [11000, 8000], decor: [11000, 8000], leaderboard: [10000, 9000], pdm: [6500, 7000], patina: [6000, 10200], beyond: [6000, 9000], recipe: [9000, 8000], stylecomposer: [4500, 16800], refocus: [15000, 7000], t2lf: [8500, 11000],
     tmm: [7000, 10000], diffblender: [3000, 16500], impasto: [4500, 12000], dreamstyler: [7000, 7000], cartoon: [5500, 18000], aespa: [5000, 7000], webtoonme: [5500, 7000], cutblur: [4500, 13500], carn: [5000, 6000] };
-  const covers = { warehouse, decor, pdm, patina, beyond, recipe, stylecomposer, refocus, t2lf, tmm, diffblender, impasto, dreamstyler, cartoon, aespa, webtoonme, cutblur, carn };
+  const covers = { warehouse, decor, leaderboard, pdm, patina, beyond, recipe, stylecomposer, refocus, t2lf, tmm, diffblender, impasto, dreamstyler, cartoon, aespa, webtoonme, cutblur, carn };
   const all = { timing, label, palette: () => {}, scale: (k) => { K = Math.max(1, Math.min(1.8, k || 1)); } };
   for (const [id, fn] of Object.entries(covers)) all[id] = (c, W, H, p, t) => { GID = id; const r = fn(c, W, H, p, t); GID = null; return r; };   // tells ground() whose cover it is
   // one cover at time e (ms) into its own cycle: it forms, rests, then crossfades back to its first frame instead of playing backwards

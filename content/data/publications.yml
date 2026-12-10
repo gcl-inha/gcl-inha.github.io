@@ -1,6 +1,15 @@
 years:
   - year: 2026
     papers:
+      - name: preprint2026a
+        key: preprint2026a
+        title: "Position: Stop Treating Image Protections as Permanent Defenses"
+        authors:
+          - name: Namhyuk Ahn
+        venue: Preprint
+        pdf: https://gcl-inha.github.io/treat-protections-as-impermanent/paper.pdf
+        img: preprint2026a.png
+
       - name: arxiv2026c
         key: arxiv2026c
         title: "Fast and Strong Image Protection against Diffusion Personalization"
