@@ -232,7 +232,7 @@ for yb in pubs['years']:
     for p in yb['papers']:
         f = f'{SRC}/docs/assets/papers/{p.get("img")}'
         if p.get('img') and os.path.exists(f) and not os.path.exists(f'{OUT}/img/papers/{p["key"]}.jpg'):
-            im = Image.open(f).convert('RGB'); im.thumbnail((480, 480)); im.save(f'{OUT}/img/papers/{p["key"]}.jpg', quality=85)
+            im = Image.open(f).convert('RGB'); im.thumbnail((800, 800)); im.save(f'{OUT}/img/papers/{p["key"]}.jpg', quality=85)
 # project pages that are live but not yet in the repo's publications.yml
 EXTRA = {'arxiv2026b': {'project': 'https://gcl-inha.github.io/patina/'}, 'arxiv2026c': {'project': 'https://gcl-inha.github.io/pdm/'}}
 for yb in pubs['years']:
@@ -262,7 +262,7 @@ def pubs_page(lang):
          '''.yr{padding-top:40px}
 .yr h2{font-size:26px;margin-bottom:6px}
 .plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.plist li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 26px;padding:16px 0;border-bottom:1px solid var(--line)}
+.plist li{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:center;gap:14px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
 .th img{display:block;width:100%;aspect-ratio:5/2;object-fit:cover;border:1px solid var(--line);border-radius:2px;background:var(--soft)}
 .pt{margin:0;font-size:16px;font-weight:600;line-height:1.5}
 .au{margin:5px 0 0;font-size:14px;color:var(--muted);line-height:1.65}
@@ -275,7 +275,7 @@ def pubs_page(lang):
 .pl{display:flex;flex-wrap:wrap;gap:2px 16px;margin:6px 0 0;font-size:13.5px;font-weight:500}
 .pl a{color:var(--muted);text-decoration:underline;text-decoration-color:#C9D0DA;text-underline-offset:3px}
 .pl a:hover{color:var(--blue);text-decoration-color:var(--blue)}
-@media(max-width:760px){.plist li{grid-template-columns:1fr}.th img{max-width:320px}}''')
+@media(max-width:760px){.plist li{grid-template-columns:1fr}.th img{max-width:420px}}''')
 
 
 # ================= Research =================
